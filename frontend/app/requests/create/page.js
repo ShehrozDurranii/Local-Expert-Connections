@@ -121,7 +121,7 @@ export default function CreateRequestPage() {
         </div>
 
         {/* FORM CONTAINER */}
-        <div className="p-6 md:p-8 rounded-xl border border-border bg-background-primary shadow-xs">
+        <div className="p-6 md:p-8 rounded-lg border border-border bg-background-primary shadow-xs">
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <Select

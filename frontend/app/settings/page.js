@@ -147,9 +147,9 @@ export default function SettingsPage() {
         ) : (
           <div className="space-y-8">
             {/* NOTIFICATION PREFERENCES SECTION */}
-            <div className="p-6 md:p-8 rounded-xl border border-border bg-background-primary shadow-xs space-y-6">
+            <div className="p-6 md:p-8 rounded-lg border border-border bg-background-primary shadow-xs space-y-6">
               <div className="flex items-center gap-3 border-b border-border pb-4">
-                <div className="p-2 rounded-lg bg-blue-50 text-primary">
+                <div className="p-2 rounded-md bg-blue-50 text-primary">
                   <Bell className="w-5 h-5" />
                 </div>
                 <div>
@@ -268,9 +268,9 @@ export default function SettingsPage() {
             </div>
 
             {/* SECURITY & PASSWORD SECTION */}
-            <div className="p-6 md:p-8 rounded-xl border border-border bg-background-primary shadow-xs space-y-6">
+            <div className="p-6 md:p-8 rounded-lg border border-border bg-background-primary shadow-xs space-y-6">
               <div className="flex items-center gap-3 border-b border-border pb-4">
-                <div className="p-2 rounded-lg bg-emerald-50 text-emerald-600">
+                <div className="p-2 rounded-md bg-emerald-50 text-emerald-600">
                   <Shield className="w-5 h-5" />
                 </div>
                 <div>

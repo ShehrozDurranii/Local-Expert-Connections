@@ -165,7 +165,7 @@ export default function RequestDetailsPage({ params }) {
 
         {/* ERROR STATE */}
         {error && (
-          <div className="p-4 rounded-lg bg-red-50 border border-red-200 text-error text-sm flex items-center justify-between">
+          <div className="p-4 rounded-md bg-red-50 border border-red-200 text-error text-sm flex items-center justify-between">
             <div className="flex items-center gap-2">
               <AlertCircle className="w-5 h-5 shrink-0" />
               <span>{error}</span>
@@ -180,7 +180,7 @@ export default function RequestDetailsPage({ params }) {
         {isLoading ? (
           <CardSkeleton />
         ) : request ? (
-          <div className="p-6 md:p-8 rounded-xl border border-border bg-background-primary shadow-xs space-y-6">
+          <div className="p-6 md:p-8 rounded-lg border border-border bg-background-primary shadow-xs space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pb-6 border-b border-border">
               <div>
                 <div className="text-xs font-semibold text-text-muted uppercase tracking-wider mb-1">

@@ -94,7 +94,7 @@ export default function RegisterPage() {
         </p>
       </div>
 
-      <div className="w-full max-w-md bg-background-primary p-8 rounded-xl border border-border shadow-md">
+      <div className="w-full max-w-md bg-background-primary p-8 rounded-lg border border-border shadow-md">
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <TextInput
             label="Full Name"

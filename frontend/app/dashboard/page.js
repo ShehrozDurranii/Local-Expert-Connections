@@ -57,7 +57,7 @@ export default function DashboardPage() {
     <BuyerLayout buyerName={profile?.name || 'Buyer'}>
       <div className="space-y-8">
         {/* WELCOME BANNER & QUICK ACTION */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 text-white shadow-md">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-700 text-white shadow-md">
           <div>
             <h1 className="text-2xl font-bold">
               Welcome back, {profile?.name || 'Valued Buyer'} 👋
@@ -103,7 +103,7 @@ export default function DashboardPage() {
 
         {/* ERROR STATE */}
         {error && (
-          <div className="p-4 rounded-lg bg-red-50 border border-red-200 text-error text-sm flex items-center justify-between">
+          <div className="p-4 rounded-md bg-red-50 border border-red-200 text-error text-sm flex items-center justify-between">
             <div className="flex items-center gap-2">
               <AlertCircle className="w-5 h-5 shrink-0" />
               <span>{error}</span>

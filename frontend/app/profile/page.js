@@ -120,7 +120,7 @@ export default function ProfilePage() {
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* PROFILE SIDE CARD */}
-            <div className="p-6 rounded-xl border border-border bg-background-primary shadow-xs flex flex-col items-center text-center space-y-4 h-fit">
+            <div className="p-6 rounded-lg border border-border bg-background-primary shadow-xs flex flex-col items-center text-center space-y-4 h-fit">
               <div className="w-24 h-24 rounded-full bg-primary text-white font-black text-2xl flex items-center justify-center shadow-md">
                 {getInitials(profile?.name)}
               </div>
@@ -156,7 +156,7 @@ export default function ProfilePage() {
             </div>
 
             {/* EDIT PROFILE FORM */}
-            <div className="lg:col-span-2 p-6 md:p-8 rounded-xl border border-border bg-background-primary shadow-xs">
+            <div className="lg:col-span-2 p-6 md:p-8 rounded-lg border border-border bg-background-primary shadow-xs">
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                 <h3 className="text-base font-bold text-text-primary border-b border-border pb-3">
                   Personal Information

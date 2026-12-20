@@ -10,7 +10,7 @@ export function EmptyState({
   onAction,
 }) {
   return (
-    <div className="flex flex-col items-center justify-center p-8 md:p-12 text-center rounded-xl border border-dashed border-border bg-background-primary">
+    <div className="flex flex-col items-center justify-center p-8 md:p-12 text-center rounded-lg border border-dashed border-border bg-background-primary">
       <div className="p-4 rounded-full bg-blue-50 text-primary mb-4">
         <Icon className="w-8 h-8" />
       </div>

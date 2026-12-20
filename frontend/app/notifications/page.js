@@ -143,13 +143,13 @@ export default function NotificationsPage() {
               <div
                 key={notif.id}
                 className={cn(
-                  'p-4 md:p-5 rounded-xl border transition-all flex items-start gap-4 shadow-xs',
+                  'p-4 md:p-5 rounded-lg border transition-all flex items-start gap-4 shadow-xs',
                   notif.is_read
                     ? 'border-border bg-background-primary'
                     : 'border-blue-200 bg-blue-50/40'
                 )}
               >
-                <div className="p-2.5 rounded-lg bg-background-primary border border-border shrink-0 shadow-2xs">
+                <div className="p-2.5 rounded-md bg-background-primary border border-border shrink-0 shadow-2xs">
                   {getNotifIcon(notif.notification_type)}
                 </div>
 

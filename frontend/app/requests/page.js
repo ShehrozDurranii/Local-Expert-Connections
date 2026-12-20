@@ -119,7 +119,7 @@ export default function RequestsPage() {
         </div>
 
         {/* SEARCH & FILTER CONTROLS */}
-        <div className="flex flex-col sm:flex-row items-center gap-3 p-4 rounded-xl bg-background-primary border border-border shadow-xs">
+        <div className="flex flex-col sm:flex-row items-center gap-3 p-4 rounded-lg bg-background-primary border border-border shadow-xs">
           <div className="relative flex-1 w-full">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
             <input
@@ -127,7 +127,7 @@ export default function RequestsPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by title, category, or city..."
-              className="w-full pl-9 pr-4 py-2 text-sm rounded-md border border-border bg-background-primary text-text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent placeholder:text-text-disabled"
+              className="w-full pl-9 pr-4 py-2 text-sm rounded-sm border border-border bg-background-primary text-text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent placeholder:text-text-disabled"
             />
           </div>
 
@@ -136,7 +136,7 @@ export default function RequestsPage() {
             <select
               value={selectedStatus}
               onChange={handleStatusChange}
-              className="w-full sm:w-44 py-2 px-3 text-sm rounded-md border border-border bg-background-primary text-text-primary focus:outline-none focus:ring-2 focus:ring-primary"
+              className="w-full sm:w-44 py-2 px-3 text-sm rounded-sm border border-border bg-background-primary text-text-primary focus:outline-none focus:ring-2 focus:ring-primary"
             >
               {STATUS_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -149,7 +149,7 @@ export default function RequestsPage() {
 
         {/* ERROR STATE */}
         {error && (
-          <div className="p-4 rounded-lg bg-red-50 border border-red-200 text-error text-sm flex items-center justify-between">
+          <div className="p-4 rounded-md bg-red-50 border border-red-200 text-error text-sm flex items-center justify-between">
             <div className="flex items-center gap-2">
               <AlertCircle className="w-5 h-5 shrink-0" />
               <span>{error}</span>

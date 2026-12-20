@@ -18,7 +18,7 @@ export function SearchBar({ onSearch }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col sm:flex-row items-center gap-2 p-2 bg-background-primary rounded-xl border border-border shadow-lg max-w-2xl w-full"
+      className="flex flex-col sm:flex-row items-center gap-2 p-2 bg-background-primary rounded-lg border border-border shadow-lg max-w-2xl w-full"
     >
       <div className="flex items-center gap-2 px-3 py-2 w-full flex-1 border-b sm:border-b-0 sm:border-r border-border">
         <Search className="w-5 h-5 text-text-muted shrink-0" />

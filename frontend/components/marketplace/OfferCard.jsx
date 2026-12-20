@@ -8,7 +8,7 @@ export function OfferCard({ offer, onAccept, onDecline, isProcessing }) {
   const status = offer.status?.toLowerCase() || 'pending';
 
   return (
-    <div className="p-6 rounded-xl border border-border bg-background-primary shadow-xs space-y-4">
+    <div className="p-6 rounded-lg border border-border bg-background-primary shadow-xs space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 font-bold text-sm flex items-center justify-center">

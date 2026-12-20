@@ -112,7 +112,7 @@ export default function LandingPage() {
           {/* STATS STRIP */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-16 pt-8 border-t border-border/60 w-full max-w-3xl">
             <div className="flex items-center justify-center gap-3 text-left">
-              <div className="p-2.5 rounded-lg bg-blue-50 text-primary">
+              <div className="p-2.5 rounded-md bg-blue-50 text-primary">
                 <Users className="w-6 h-6" />
               </div>
               <div>
@@ -122,7 +122,7 @@ export default function LandingPage() {
             </div>
 
             <div className="flex items-center justify-center gap-3 text-left">
-              <div className="p-2.5 rounded-lg bg-emerald-50 text-success">
+              <div className="p-2.5 rounded-md bg-emerald-50 text-success">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
               <div>
@@ -132,7 +132,7 @@ export default function LandingPage() {
             </div>
 
             <div className="flex items-center justify-center gap-3 text-left">
-              <div className="p-2.5 rounded-lg bg-amber-50 text-warning">
+              <div className="p-2.5 rounded-md bg-amber-50 text-warning">
                 <Award className="w-6 h-6" />
               </div>
               <div>
@@ -200,7 +200,7 @@ export default function LandingPage() {
             {STEPS.map((s, i) => (
               <div
                 key={i}
-                className="relative p-6 rounded-xl bg-background-primary border border-border flex flex-col"
+                className="relative p-6 rounded-lg bg-background-primary border border-border flex flex-col"
               >
                 <div className="text-3xl font-black text-primary/20 mb-3">{s.step}</div>
                 <h3 className="text-lg font-bold text-text-primary mb-2">{s.title}</h3>
@@ -228,7 +228,7 @@ export default function LandingPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {TESTIMONIALS.map((t, i) => (
-              <div key={i} className="p-6 rounded-xl bg-background-secondary border border-border">
+              <div key={i} className="p-6 rounded-lg bg-background-secondary border border-border">
                 <p className="text-sm text-text-secondary italic mb-4">&quot;{t.quote}&quot;</p>
                 <div className="font-semibold text-text-primary text-sm">{t.author}</div>
                 <div className="text-xs text-text-muted">{t.role}</div>
