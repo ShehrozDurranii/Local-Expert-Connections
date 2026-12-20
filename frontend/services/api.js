@@ -20,4 +20,20 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
+// A rejected token means the session is over. A failed login also returns 401, so skip that one.
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const isLogin = error.config?.url?.endsWith('/login');
+    if (error.response?.status === 401 && !isLogin && typeof window !== 'undefined') {
+      localStorage.removeItem('token');
+      localStorage.removeItem('buyer_id');
+      window.location.replace('/login');
+      // Never settle: the services would turn an error into sample data while the page unloads.
+      return new Promise(() => {});
+    }
+    return Promise.reject(error);
+  }
+);
+
 export default api;

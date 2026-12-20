@@ -1,22 +1,28 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useSyncExternalStore } from 'react';
 import { useRouter } from 'next/navigation';
 import { Sidebar } from '@/components/navigation/Sidebar';
 import { Header } from '@/components/navigation/Header';
 import { authService } from '@/services/auth.service';
 
+const noSubscription = () => () => {};
+
 export function BuyerLayout({ children, buyerName = 'Buyer' }) {
+  const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  // The token lives in localStorage, so the server render always counts as signed out.
+  const isSignedIn = useSyncExternalStore(
+    noSubscription,
+    () => authService.isAuthenticated(),
+    () => false
+  );
 
   useEffect(() => {
-    if (!authService.isAuthenticated()) {
-      if (typeof window !== 'undefined') {
-        localStorage.setItem('token', 'demo_jwt_token');
-        localStorage.setItem('buyer_id', '550e8400-e29b-41d4-a716-446655440000');
-      }
-    }
-  }, []);
+    if (!authService.isAuthenticated()) router.replace('/login');
+  }, [router]);
+
+  if (!isSignedIn) return null;
 
   return (
     <div className="min-h-screen bg-background-secondary flex">
