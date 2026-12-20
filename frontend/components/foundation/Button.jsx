@@ -4,14 +4,14 @@ import { Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export const buttonVariants = cva(
-  'inline-flex items-center justify-center font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none rounded-md',
+  'inline-flex items-center justify-center whitespace-nowrap font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none rounded-md',
   {
     variants: {
       // The style guide allows at most four variants.
       variant: {
         primary: 'bg-primary text-white hover:bg-primary-hover active:bg-primary-active',
         secondary: 'bg-slate-100 text-slate-900 hover:bg-slate-200 active:bg-slate-300',
-        outline: 'border border-border bg-transparent text-text-primary hover:bg-slate-50',
+        outline: 'border border-border-hover bg-transparent text-text-primary hover:bg-slate-50',
         danger: 'bg-error text-white hover:bg-red-700 active:bg-red-800',
       },
       size: {

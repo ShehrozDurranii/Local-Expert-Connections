@@ -35,6 +35,16 @@
   --color-border-hover: #cbd5e1;
 }
 
+/* Lucide strokes scale with the icon, so larger icons need a thinner one to look the same weight. */
+.lucide:is(.w-6, .w-8) {
+  stroke-width: 1.8;
+}
+
+/* Stops phone browsers from recolouring the light theme, borders included, in their own dark mode. */
+:root {
+  color-scheme: only light;
+}
+
 body {
   background-color: var(--color-background-primary);
   color: var(--color-text-primary);

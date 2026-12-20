@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { toast } from 'sonner';
-import { Bell, Lock, Shield, Save, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { Bell, KeyRound, LockKeyhole, Save } from 'lucide-react';
 import { BuyerLayout } from '@/components/layouts/BuyerLayout';
 import { CardContainer } from '@/components/layouts/CardContainer';
 import { Badge } from '@/components/foundation/Badge';
@@ -153,9 +153,7 @@ export default function SettingsPage() {
             {/* NOTIFICATION PREFERENCES SECTION */}
             <CardContainer className="md:p-8 space-y-6">
               <div className="flex items-center gap-3 border-b border-border pb-4">
-                <div className="p-2 rounded-md bg-blue-50 text-primary">
-                  <Bell className="w-5 h-5" />
-                </div>
+                <Bell className="w-5 h-5 shrink-0 text-text-secondary" />
                 <div>
                   <h3 className="text-base font-bold text-text-primary">
                     Notification Channel Preferences
@@ -241,14 +239,14 @@ export default function SettingsPage() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-border flex justify-end">
+              <div className="pt-4 border-t border-border flex flex-col sm:flex-row sm:justify-end">
                 <Button
                   variant="primary"
                   size="md"
                   onClick={handleSavePreferences}
                   isLoading={isSavingNotifs}
                 >
-                  <Save className="w-4 h-4" /> Save Notification Preferences
+                  <Save className="w-4 h-4" /> Save Preferences
                 </Button>
               </div>
             </CardContainer>
@@ -256,9 +254,7 @@ export default function SettingsPage() {
             {/* SECURITY & PASSWORD SECTION */}
             <CardContainer className="md:p-8 space-y-6">
               <div className="flex items-center gap-3 border-b border-border pb-4">
-                <div className="p-2 rounded-md bg-green-50 text-success">
-                  <Shield className="w-5 h-5" />
-                </div>
+                <LockKeyhole className="w-5 h-5 shrink-0 text-text-secondary" />
                 <div>
                   <h3 className="text-base font-bold text-text-primary">Password & Security</h3>
                   <p className="text-xs text-text-muted">
@@ -292,9 +288,9 @@ export default function SettingsPage() {
                   {...register('confirmPassword')}
                 />
 
-                <div className="pt-2">
+                <div className="pt-2 flex flex-col sm:flex-row">
                   <Button type="submit" variant="outline" size="md">
-                    <Lock className="w-4 h-4" /> Update Password
+                    <KeyRound className="w-4 h-4" /> Update Password
                   </Button>
                 </div>
               </form>

@@ -181,7 +181,7 @@ export default function CreateRequestPage() {
               {...register('item_links')}
             />
 
-            <div className="pt-4 border-t border-border flex items-center justify-end gap-3">
+            <div className="pt-4 border-t border-border flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
               <Link href="/requests" className={buttonVariants({ variant: 'outline' })}>
                 Cancel
               </Link>

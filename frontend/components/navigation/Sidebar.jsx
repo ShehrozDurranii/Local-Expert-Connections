@@ -5,10 +5,10 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   LayoutDashboard,
-  FileText,
-  Tag,
+  ClipboardList,
+  Handshake,
   Bell,
-  User,
+  UserRound,
   Settings,
   LogOut,
   ShieldCheck,
@@ -21,10 +21,10 @@ import { cn } from '@/lib/utils';
 
 const NAV_ITEMS = [
   { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-  { label: 'Requests', href: '/requests', icon: FileText },
-  { label: 'Offers', href: '/offers', icon: Tag },
+  { label: 'Requests', href: '/requests', icon: ClipboardList },
+  { label: 'Offers', href: '/offers', icon: Handshake },
   { label: 'Notifications', href: '/notifications', icon: Bell },
-  { label: 'Profile', href: '/profile', icon: User },
+  { label: 'Profile', href: '/profile', icon: UserRound },
   { label: 'Settings', href: '/settings', icon: Settings },
 ];
 
@@ -49,7 +49,7 @@ export function Sidebar({ isOpen, onClose }) {
 
       <aside
         className={cn(
-          'fixed top-0 bottom-0 left-0 z-50 w-64 bg-background-sidebar border-r border-border flex flex-col justify-between transition-all duration-200 lg:translate-x-0 lg:visible',
+          'fixed top-0 bottom-0 left-0 z-50 w-64 bg-background-sidebar border-r border-border flex flex-col justify-between overflow-y-auto transition-all duration-200 lg:translate-x-0 lg:visible',
           isOpen ? 'translate-x-0' : '-translate-x-full invisible'
         )}
       >
@@ -58,9 +58,9 @@ export function Sidebar({ isOpen, onClose }) {
           <div className="h-16 px-6 flex items-center justify-between border-b border-border">
             <Link
               href="/dashboard"
-              className="flex items-center gap-2 font-bold text-lg text-primary"
+              className="flex items-center gap-2 font-bold text-lg text-primary whitespace-nowrap"
             >
-              <ShieldCheck className="w-6 h-6 text-primary" />
+              <ShieldCheck className="w-6 h-6 shrink-0 text-primary" />
               <span>Expert-Connect</span>
             </Link>
             <IconButton icon={X} label="Close menu" onClick={onClose} className="-mr-2 lg:hidden" />

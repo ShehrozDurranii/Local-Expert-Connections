@@ -1,6 +1,5 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 
 export function CategoryCard({ icon: Icon, title, description }) {
   return (
@@ -9,11 +8,7 @@ export function CategoryCard({ icon: Icon, title, description }) {
         {Icon && <Icon className="w-6 h-6" />}
       </div>
       <h3 className="text-lg font-semibold text-text-primary mb-1">{title}</h3>
-      <p className="text-sm text-text-secondary mb-4">{description}</p>
-      <div className="flex items-center justify-between pt-2 border-t border-border/50 text-xs font-medium text-text-muted group-hover:text-primary">
-        <span>Explore</span>
-        <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-      </div>
+      <p className="text-sm text-text-secondary">{description}</p>
     </div>
   );
 }

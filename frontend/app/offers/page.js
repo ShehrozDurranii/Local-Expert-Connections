@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Tag, ArrowRight } from 'lucide-react';
+import { Handshake, ArrowRight } from 'lucide-react';
 import { BuyerLayout } from '@/components/layouts/BuyerLayout';
 import { OfferCard } from '@/components/marketplace/OfferCard';
 import { EmptyState } from '@/components/data-display/EmptyState';
@@ -65,7 +65,7 @@ export default function OffersPage() {
           <ErrorAlert message={error} />
         ) : offers.length === 0 ? (
           <EmptyState
-            icon={Tag}
+            icon={Handshake}
             title="No Received Offers Yet"
             description="When local experts submit proposals for your inspection requests, they will appear here."
             actionLabel="View Active Requests"
@@ -75,13 +75,13 @@ export default function OffersPage() {
           <div className="space-y-4">
             {offers.map((offer) => (
               <div key={offer.offer_id || offer.id} className="space-y-2">
-                <div className="flex items-center justify-between text-xs text-text-muted px-1">
+                <div className="flex items-center justify-between gap-2 text-xs text-text-muted px-1">
                   <span>
                     Request: <strong className="text-text-primary">{offer.request.category}</strong>
                   </span>
                   <Link
                     href={`/requests/${offer.request_id}`}
-                    className="text-primary font-semibold hover:underline inline-flex items-center gap-1"
+                    className="text-primary font-semibold hover:underline inline-flex items-center gap-1 shrink-0"
                   >
                     View Full Request <ArrowRight className="w-4 h-4" />
                   </Link>

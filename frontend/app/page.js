@@ -8,9 +8,8 @@ import {
   Car,
   Home,
   Laptop,
-  FileCheck,
-  Wrench,
-  ShieldCheck,
+  Files,
+  ClipboardPen,
   LayoutGrid,
   MapPin,
   Wallet,
@@ -35,12 +34,12 @@ const CATEGORIES = [
     description: 'Inspection of laptops, phones, and gadgets before you buy.',
   },
   {
-    icon: FileCheck,
+    icon: Files,
     title: 'Document Collection',
     description: 'Pickup of legal or official documents.',
   },
   {
-    icon: Wrench,
+    icon: ClipboardPen,
     title: 'Custom Request',
     description: 'Any local task the other categories do not cover.',
   },
@@ -50,19 +49,16 @@ const CATEGORIES = [
 const FACTS = [
   {
     icon: LayoutGrid,
-    colorClass: 'bg-blue-50 text-primary',
     value: CATEGORIES.length,
     label: 'Service Categories',
   },
   {
     icon: MapPin,
-    colorClass: 'bg-green-50 text-success',
     value: 6,
     label: 'Cities to Choose From',
   },
   {
     icon: Wallet,
-    colorClass: 'bg-amber-50 text-warning',
     value: 'PKR 0',
     label: 'To Post a Request',
   },
@@ -109,7 +105,6 @@ export default function LandingPage() {
       <section className="relative bg-background-primary pt-16 pb-20 md:pt-24 md:pb-28">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-primary text-xs font-semibold mb-6">
-            <ShieldCheck className="w-4 h-4" />
             <span>Trusted Local Marketplace</span>
           </div>
 
@@ -125,12 +120,10 @@ export default function LandingPage() {
           <SearchBar />
 
           {/* FACTS STRIP */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-16 pt-8 border-t border-border/60 w-full max-w-3xl">
-            {FACTS.map(({ icon: Icon, colorClass, value, label }) => (
-              <div key={label} className="flex items-center justify-center gap-3 text-left">
-                <div className={`p-2.5 rounded-md ${colorClass}`}>
-                  <Icon className="w-6 h-6" />
-                </div>
+          <div className="grid grid-cols-[max-content] justify-center sm:grid-cols-3 gap-6 mt-16 pt-8 border-t border-border/60 w-full max-w-3xl">
+            {FACTS.map(({ icon: Icon, value, label }) => (
+              <div key={label} className="flex items-center sm:justify-center gap-3 text-left">
+                <Icon className="w-6 h-6 shrink-0 text-text-secondary" />
                 <div>
                   <div className="text-xl font-bold text-text-primary">{value}</div>
                   <div className="text-xs text-text-muted">{label}</div>

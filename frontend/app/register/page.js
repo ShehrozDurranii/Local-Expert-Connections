@@ -83,8 +83,11 @@ export default function RegisterPage() {
   return (
     <div className="min-h-screen bg-background-secondary flex flex-col justify-center items-center px-4 py-12">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center mb-6">
-        <Link href="/" className="inline-flex items-center gap-2 font-bold text-2xl text-primary">
-          <ShieldCheck className="w-8 h-8 text-primary" />
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 font-bold text-xl sm:text-2xl text-primary whitespace-nowrap"
+        >
+          <ShieldCheck className="w-8 h-8 shrink-0 text-primary" />
           <span>Local Expert-Connect</span>
         </Link>
         <h2 className="mt-4 text-2xl md:text-4xl font-bold text-text-primary tracking-tight">
@@ -95,7 +98,7 @@ export default function RegisterPage() {
         </p>
       </div>
 
-      <CardContainer className="w-full max-w-md p-8">
+      <CardContainer className="w-full max-w-md sm:p-8">
         <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
           <TextInput
             label="Full Name"
@@ -153,7 +156,10 @@ export default function RegisterPage() {
 
         <div className="mt-6 pt-6 border-t border-border text-center text-sm text-text-secondary">
           Already have a buyer account?{' '}
-          <Link href="/login" className="font-semibold text-primary hover:underline">
+          <Link
+            href="/login"
+            className="font-semibold text-primary whitespace-nowrap hover:underline"
+          >
             Sign In
           </Link>
         </div>

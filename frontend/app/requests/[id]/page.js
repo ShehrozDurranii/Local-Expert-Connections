@@ -8,10 +8,10 @@ import {
   ArrowLeft,
   MapPin,
   Calendar,
-  Tag,
   Ban,
-  CheckCircle,
+  CircleCheck,
   ExternalLink,
+  Handshake,
   XCircle,
 } from 'lucide-react';
 import { BuyerLayout } from '@/components/layouts/BuyerLayout';
@@ -240,7 +240,7 @@ export default function RequestDetailsPage({ params }) {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-bold text-text-primary flex items-center gap-2">
-              <Tag className="w-5 h-5 text-primary" /> Received Expert Offers{' '}
+              <Handshake className="w-5 h-5 shrink-0 text-primary" /> Received Expert Offers{' '}
               {!error && `(${offers.length})`}
             </h2>
           </div>
@@ -249,7 +249,7 @@ export default function RequestDetailsPage({ params }) {
             <CardSkeleton />
           ) : error ? null : offers.length === 0 ? (
             <EmptyState
-              icon={Tag}
+              icon={Handshake}
               title="No Offers Received Yet"
               description="Offers from local experts will appear here when they send them."
             />
@@ -265,6 +265,7 @@ export default function RequestDetailsPage({ params }) {
                           <Button
                             variant="outline"
                             size="sm"
+                            className="flex-1 sm:flex-none"
                             onClick={() => handleDeclineOffer(offer.id)}
                             disabled={isProcessing}
                           >
@@ -272,10 +273,11 @@ export default function RequestDetailsPage({ params }) {
                           </Button>
                           <Button
                             size="sm"
+                            className="flex-1 sm:flex-none"
                             onClick={() => handleAcceptOffer(offer.id)}
                             isLoading={isProcessing}
                           >
-                            <CheckCircle className="w-4 h-4" /> Accept Offer
+                            <CircleCheck className="w-4 h-4" /> Accept Offer
                           </Button>
                         </div>
                       ) : null
