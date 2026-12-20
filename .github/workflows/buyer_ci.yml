@@ -1,15 +1,16 @@
-# Flow: push to dev -> these jobs run -> PR dev -> main -> merge deploys through Vercel.
-# In the GitHub ruleset for main, require: code-quality, frontend-build, backend-smoke.
+# Flow: push to Develop -> these jobs run -> PR Develop -> Stage -> merge deploys through Vercel.
+# In the GitHub ruleset for Stage, require: code-quality, security (frontend), security (backend),
+# frontend-build, backend-smoke.
 name: ExpertConnect — Buyer Module CI
 
 on:
   push:
     branches:
-      - main
-      - dev
+      - Stage
+      - Develop
   pull_request:
     branches:
-      - main
+      - Stage
   workflow_dispatch:
 
 permissions:
@@ -34,7 +35,6 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
 
-  # Report only: known vulnerabilities exist today. Remove continue-on-error once they are fixed.
   security:
     runs-on: ubuntu-latest
     strategy:
@@ -48,7 +48,6 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
       - run: npm audit --omit=dev --audit-level=high
         working-directory: ${{ matrix.app }}
-        continue-on-error: true
 
   frontend-build:
     runs-on: ubuntu-latest
