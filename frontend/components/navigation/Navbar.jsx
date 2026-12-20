@@ -19,8 +19,8 @@ export function Navbar() {
           <Link href="#how-it-works" className="hover:text-primary transition-colors">
             How It Works
           </Link>
-          <Link href="#testimonials" className="hover:text-primary transition-colors">
-            Testimonials
+          <Link href="#benefits" className="hover:text-primary transition-colors">
+            Benefits
           </Link>
         </nav>
 
