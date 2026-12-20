@@ -480,11 +480,10 @@ CREATE TABLE attachment (
         ON DELETE SET NULL ON UPDATE CASCADE,
     CONSTRAINT fk_attachment_message
         FOREIGN KEY (message_id) REFERENCES message(id)
-        ON DELETE SET NULL ON UPDATE CASCADE,
+        ON DELETE SET NULL ON UPDATE CASCADE
 
-    -- Attachment must belong to either a proof or a message, not neither
-    CONSTRAINT chk_attachment_context
-        CHECK (proof_id IS NOT NULL OR message_id IS NOT NULL)
+    -- Attachment must belong to a proof or a message. Enforced in attachment.service.js:
+    -- MySQL 8 rejects a CHECK on columns used by ON DELETE SET NULL (error 3823).
 ) ENGINE=InnoDB COMMENT='Media files. [FIX-07] scan_status added per SRS §4.1.';
 
 
