@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { PublicLayout } from '@/components/layouts/PublicLayout';
 import { SearchBar } from '@/components/forms/SearchBar';
 import { CategoryCard } from '@/components/marketplace/CategoryCard';
-import { Button } from '@/components/foundation/Button';
+import { buttonVariants } from '@/components/foundation/Button';
 import {
   Car,
   Home,
@@ -56,7 +56,7 @@ const FACTS = [
   },
   {
     icon: MapPin,
-    colorClass: 'bg-emerald-50 text-success',
+    colorClass: 'bg-green-50 text-success',
     value: 6,
     label: 'Cities to Choose From',
   },
@@ -106,14 +106,14 @@ export default function LandingPage() {
   return (
     <PublicLayout>
       {/* HERO SECTION */}
-      <section className="relative bg-gradient-to-b from-blue-50/50 to-background-primary pt-16 pb-20 md:pt-24 md:pb-28">
+      <section className="relative bg-background-primary pt-16 pb-20 md:pt-24 md:pb-28">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-primary text-xs font-semibold mb-6">
             <ShieldCheck className="w-4 h-4" />
             <span>Trusted Local Marketplace</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-text-primary tracking-tight max-w-4xl leading-tight mb-6">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-text-primary tracking-tight max-w-4xl leading-tight mb-6">
             Connect with Verified <span className="text-primary">Local Experts</span> Near You
           </h1>
 
@@ -156,10 +156,15 @@ export default function LandingPage() {
                 Browse specialized local verification and field service categories.
               </p>
             </div>
-            <Link href="/register" className="mt-4 md:mt-0">
-              <Button variant="outline" size="sm">
-                View All Categories <ArrowRight className="w-4 h-4 ml-1" />
-              </Button>
+            <Link
+              href="/register"
+              className={buttonVariants({
+                variant: 'outline',
+                size: 'sm',
+                className: 'mt-4 md:mt-0 self-start md:self-auto',
+              })}
+            >
+              View All Categories <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
@@ -197,7 +202,7 @@ export default function LandingPage() {
                 key={i}
                 className="relative p-6 rounded-lg bg-background-primary border border-border flex flex-col"
               >
-                <div className="text-3xl font-black text-primary/20 mb-3">{s.step}</div>
+                <div className="text-3xl font-bold text-primary/20 mb-3">{s.step}</div>
                 <h3 className="text-lg font-bold text-text-primary mb-2">{s.title}</h3>
                 <p className="text-sm text-text-secondary leading-relaxed">{s.description}</p>
               </div>
@@ -238,7 +243,7 @@ export default function LandingPage() {
       {/* CTA BANNER */}
       <section className="py-16 bg-primary text-white">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
-          <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-4">
             Ready to Get Expert Assistance in Your City?
           </h2>
           <p className="text-blue-100 max-w-xl mb-8 text-sm sm:text-base">
@@ -246,19 +251,18 @@ export default function LandingPage() {
             verified local professionals.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
-            <Link href="/register">
-              <Button variant="secondary" size="lg" className="font-bold">
-                Create Buyer Account
-              </Button>
+            <Link href="/register" className={buttonVariants({ variant: 'secondary', size: 'lg' })}>
+              Create Buyer Account
             </Link>
-            <Link href="/login">
-              <Button
-                variant="outline"
-                size="lg"
-                className="border-white text-white hover:bg-white/10"
-              >
-                Log In
-              </Button>
+            <Link
+              href="/login"
+              className={buttonVariants({
+                variant: 'outline',
+                size: 'lg',
+                className: 'border-white text-white hover:bg-white/10',
+              })}
+            >
+              Log In
             </Link>
           </div>
         </div>

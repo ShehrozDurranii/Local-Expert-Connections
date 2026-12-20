@@ -14,6 +14,8 @@ import {
   ShieldCheck,
   X,
 } from 'lucide-react';
+import { ConfirmationDialog } from '@/components/feedback/ConfirmationDialog';
+import { IconButton } from '@/components/foundation/IconButton';
 import { authService } from '@/services/auth.service';
 import { cn } from '@/lib/utils';
 
@@ -47,8 +49,8 @@ export function Sidebar({ isOpen, onClose }) {
 
       <aside
         className={cn(
-          'fixed top-0 bottom-0 left-0 z-50 w-64 bg-background-sidebar border-r border-border flex flex-col justify-between transition-transform duration-200 ease-in-out lg:translate-x-0',
-          isOpen ? 'translate-x-0' : '-translate-x-full'
+          'fixed top-0 bottom-0 left-0 z-50 w-64 bg-background-sidebar border-r border-border flex flex-col justify-between transition-all duration-200 lg:translate-x-0 lg:visible',
+          isOpen ? 'translate-x-0' : '-translate-x-full invisible'
         )}
       >
         <div>
@@ -61,16 +63,11 @@ export function Sidebar({ isOpen, onClose }) {
               <ShieldCheck className="w-6 h-6 text-primary" />
               <span>Expert-Connect</span>
             </Link>
-            <button
-              onClick={onClose}
-              className="p-1 rounded-md text-text-muted hover:text-text-primary lg:hidden"
-            >
-              <X className="w-5 h-5" />
-            </button>
+            <IconButton icon={X} label="Close menu" onClick={onClose} className="-mr-2 lg:hidden" />
           </div>
 
           {/* Navigation Links */}
-          <nav className="p-4 space-y-1">
+          <nav aria-label="Buyer portal" className="p-4 space-y-1">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -79,6 +76,7 @@ export function Sidebar({ isOpen, onClose }) {
                   key={item.href}
                   href={item.href}
                   onClick={onClose}
+                  aria-current={isActive ? 'page' : undefined}
                   className={cn(
                     'flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors',
                     isActive
@@ -96,13 +94,22 @@ export function Sidebar({ isOpen, onClose }) {
 
         {/* Logout Footer */}
         <div className="p-4 border-t border-border">
-          <button
-            onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-error hover:bg-red-50 transition-colors"
-          >
-            <LogOut className="w-5 h-5 shrink-0" />
-            <span>Logout</span>
-          </button>
+          <ConfirmationDialog
+            title="Log out?"
+            description="You will need to sign in again to see your requests and offers."
+            confirmLabel="Logout"
+            cancelLabel="Stay Signed In"
+            onConfirm={handleLogout}
+            trigger={
+              <button
+                type="button"
+                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-error hover:bg-red-50 transition-colors"
+              >
+                <LogOut className="w-5 h-5 shrink-0" aria-hidden="true" />
+                <span>Logout</span>
+              </button>
+            }
+          />
         </div>
       </aside>
     </>

@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { toast } from 'sonner';
 import { Tag, ArrowRight } from 'lucide-react';
 import { BuyerLayout } from '@/components/layouts/BuyerLayout';
 import { OfferCard } from '@/components/marketplace/OfferCard';
@@ -43,46 +42,14 @@ export default function OffersPage() {
     loadOffers();
   }, []);
 
-  const handleAcceptOffer = async (offerId) => {
-    try {
-      await offerService.acceptOffer(offerId);
-      toast.success('Offer accepted! Order created.');
-      // Accepting one offer makes the API decline the other pending offers on that request.
-      setOffers((prev) => {
-        const requestId = prev.find((o) => o.id === offerId)?.request_id;
-        return prev.map((o) => {
-          if (o.id === offerId) return { ...o, status: 'accepted' };
-          if (o.request_id === requestId && o.status === 'pending') {
-            return { ...o, status: 'declined' };
-          }
-          return o;
-        });
-      });
-    } catch (err) {
-      toast.error(err.message || 'Failed to accept offer');
-    }
-  };
-
-  const handleDeclineOffer = async (offerId) => {
-    try {
-      const res = await offerService.declineOffer(offerId);
-      toast.success(res.message || 'Offer declined');
-      setOffers((prev) =>
-        prev.map((o) =>
-          o.offer_id === offerId || o.id === offerId ? { ...o, status: 'declined' } : o
-        )
-      );
-    } catch (err) {
-      toast.error(err.message || 'Failed to decline offer');
-    }
-  };
-
   return (
     <BuyerLayout buyerName={profile?.name || 'Buyer'}>
       <div className="max-w-4xl mx-auto space-y-6">
         {/* HEADER */}
         <div>
-          <h1 className="text-2xl font-bold text-text-primary">Received Expert Offers</h1>
+          <h1 className="text-2xl md:text-4xl font-bold text-text-primary">
+            Received Expert Offers
+          </h1>
           <p className="text-sm text-text-secondary">
             Review price quotes and proposals submitted by verified local experts.
           </p>
@@ -102,7 +69,7 @@ export default function OffersPage() {
             title="No Received Offers Yet"
             description="When local experts submit proposals for your inspection requests, they will appear here."
             actionLabel="View Active Requests"
-            onAction={() => (window.location.href = '/requests')}
+            actionHref="/requests"
           />
         ) : (
           <div className="space-y-4">
@@ -116,14 +83,10 @@ export default function OffersPage() {
                     href={`/requests/${offer.request_id}`}
                     className="text-primary font-semibold hover:underline inline-flex items-center gap-1"
                   >
-                    View Full Request <ArrowRight className="w-3 h-3" />
+                    View Full Request <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
-                <OfferCard
-                  offer={offer}
-                  onAccept={() => handleAcceptOffer(offer.offer_id || offer.id)}
-                  onDecline={() => handleDeclineOffer(offer.offer_id || offer.id)}
-                />
+                <OfferCard offer={offer} />
               </div>
             ))}
           </div>

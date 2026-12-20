@@ -8,17 +8,20 @@ import { RequestCard } from '@/components/marketplace/RequestCard';
 import { EmptyState } from '@/components/data-display/EmptyState';
 import { CardSkeleton } from '@/components/feedback/SkeletonLoader';
 import { ErrorAlert } from '@/components/feedback/ErrorAlert';
-import { Button } from '@/components/foundation/Button';
+import { buttonVariants } from '@/components/foundation/Button';
 import { authService } from '@/services/auth.service';
 import { profileService } from '@/services/profile.service';
 import { requestService } from '@/services/request.service';
 import { offerService } from '@/services/offer.service';
+import { orderService } from '@/services/order.service';
 import { FileText, Tag, CheckCircle2, Plus, Clock } from 'lucide-react';
 
 export default function DashboardPage() {
   const [profile, setProfile] = useState(null);
   const [requests, setRequests] = useState([]);
+  const [totalRequests, setTotalRequests] = useState(0);
   const [offerCount, setOfferCount] = useState(0);
+  const [completedServices, setCompletedServices] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -36,13 +39,20 @@ export default function DashboardPage() {
           setProfile(profileRes.data);
         }
 
-        const requestsRes = await requestService.getBuyerRequests(buyerId);
+        const requestsRes = await requestService.getBuyerRequests(buyerId, { limit: 50 });
         if (requestsRes?.data) {
           setRequests(requestsRes.data);
+          setTotalRequests(requestsRes.pagination.total);
         }
 
         const offers = await offerService.getBuyerOffers(buyerId);
         setOfferCount(offers.length);
+
+        const completed = await orderService.getBuyerOrders(buyerId, {
+          state: 'completed',
+          limit: 1,
+        });
+        setCompletedServices(completed.pagination.total);
       } catch (err) {
         setError(err.message || 'Failed to load dashboard data');
       } finally {
@@ -54,29 +64,28 @@ export default function DashboardPage() {
   }, []);
 
   const showStat = (value) => (isLoading ? '...' : error ? '—' : value);
-  const totalRequests = requests.length;
   const activeRequests = requests.filter((r) =>
-    ['submitted', 'offered', 'accepted', 'in_progress', 'funded'].includes(r.status?.toLowerCase())
+    ['submitted', 'offered', 'accepted'].includes(r.status?.toLowerCase())
   ).length;
-  const completedServices = requests.filter((r) => r.status?.toLowerCase() === 'completed').length;
 
   return (
     <BuyerLayout buyerName={profile?.name || 'Buyer'}>
       <div className="space-y-8">
         {/* WELCOME BANNER & QUICK ACTION */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-700 text-white shadow-md">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-lg bg-primary text-white shadow-xs">
           <div>
-            <h1 className="text-2xl font-bold">
+            <h1 className="text-2xl md:text-4xl font-bold">
               Welcome back, {profile?.name || 'Valued Buyer'} 👋
             </h1>
             <p className="text-blue-100 text-sm mt-1">
               Manage your local inspection requests, review expert quotes, and track active orders.
             </p>
           </div>
-          <Link href="/requests/create">
-            <Button variant="secondary" size="md" className="font-semibold gap-2 shrink-0">
-              <Plus className="w-4 h-4" /> Create Request
-            </Button>
+          <Link
+            href="/requests/create"
+            className={buttonVariants({ variant: 'secondary', className: 'shrink-0' })}
+          >
+            <Plus className="w-4 h-4" /> Create Request
           </Link>
         </div>
 
@@ -98,13 +107,13 @@ export default function DashboardPage() {
             title="Offers Received"
             value={showStat(offerCount)}
             icon={Tag}
-            colorClass="bg-indigo-50 text-indigo-600"
+            colorClass="bg-sky-50 text-info"
           />
           <StatisticsCard
             title="Completed Services"
             value={showStat(completedServices)}
             icon={CheckCircle2}
-            colorClass="bg-emerald-50 text-success"
+            colorClass="bg-green-50 text-success"
           />
         </div>
 
@@ -133,7 +142,7 @@ export default function DashboardPage() {
               title="No Requests Created Yet"
               description="You haven't posted any inspection or verification requests yet. Post a request to receive offers from verified experts."
               actionLabel="Create Your First Request"
-              onAction={() => (window.location.href = '/requests/create')}
+              actionHref="/requests/create"
             />
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

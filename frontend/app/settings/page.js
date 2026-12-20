@@ -7,6 +7,9 @@ import * as z from 'zod';
 import { toast } from 'sonner';
 import { Bell, Lock, Shield, Save, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import { BuyerLayout } from '@/components/layouts/BuyerLayout';
+import { CardContainer } from '@/components/layouts/CardContainer';
+import { Badge } from '@/components/foundation/Badge';
+import { ToggleSwitch } from '@/components/forms/ToggleSwitch';
 import { TextInput } from '@/components/forms/TextInput';
 import { Button } from '@/components/foundation/Button';
 import { CardSkeleton } from '@/components/feedback/SkeletonLoader';
@@ -133,7 +136,9 @@ export default function SettingsPage() {
       <div className="max-w-4xl mx-auto space-y-8">
         {/* HEADER */}
         <div>
-          <h1 className="text-2xl font-bold text-text-primary">Account & System Settings</h1>
+          <h1 className="text-2xl md:text-4xl font-bold text-text-primary">
+            Account & System Settings
+          </h1>
           <p className="text-sm text-text-secondary">
             Configure your notification channels, security policies, and password settings.
           </p>
@@ -146,7 +151,7 @@ export default function SettingsPage() {
         ) : (
           <div className="space-y-8">
             {/* NOTIFICATION PREFERENCES SECTION */}
-            <div className="p-6 md:p-8 rounded-lg border border-border bg-background-primary shadow-xs space-y-6">
+            <CardContainer className="md:p-8 space-y-6">
               <div className="flex items-center gap-3 border-b border-border pb-4">
                 <div className="p-2 rounded-md bg-blue-50 text-primary">
                   <Bell className="w-5 h-5" />
@@ -171,24 +176,18 @@ export default function SettingsPage() {
                     </p>
                   </div>
                   <div className="flex items-center gap-4">
-                    <label className="flex items-center gap-2 text-xs font-semibold text-text-secondary cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={preferences.offer_received_email}
-                        onChange={() => handleToggle('offer_received_email')}
-                        className="w-4 h-4 text-primary rounded border-border focus:ring-primary"
-                      />
-                      Email
-                    </label>
-                    <label className="flex items-center gap-2 text-xs font-semibold text-text-secondary cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={preferences.offer_received_push}
-                        onChange={() => handleToggle('offer_received_push')}
-                        className="w-4 h-4 text-primary rounded border-border focus:ring-primary"
-                      />
-                      Push
-                    </label>
+                    <ToggleSwitch
+                      label="Email"
+                      aria-label="Offer alerts by email"
+                      checked={preferences.offer_received_email}
+                      onCheckedChange={() => handleToggle('offer_received_email')}
+                    />
+                    <ToggleSwitch
+                      label="Push"
+                      aria-label="Offer alerts by push"
+                      checked={preferences.offer_received_push}
+                      onCheckedChange={() => handleToggle('offer_received_push')}
+                    />
                   </div>
                 </div>
 
@@ -204,24 +203,18 @@ export default function SettingsPage() {
                     </p>
                   </div>
                   <div className="flex items-center gap-4">
-                    <label className="flex items-center gap-2 text-xs font-semibold text-text-secondary cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={preferences.order_update_email}
-                        onChange={() => handleToggle('order_update_email')}
-                        className="w-4 h-4 text-primary rounded border-border focus:ring-primary"
-                      />
-                      Email
-                    </label>
-                    <label className="flex items-center gap-2 text-xs font-semibold text-text-secondary cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={preferences.order_update_push}
-                        onChange={() => handleToggle('order_update_push')}
-                        className="w-4 h-4 text-primary rounded border-border focus:ring-primary"
-                      />
-                      Push
-                    </label>
+                    <ToggleSwitch
+                      label="Email"
+                      aria-label="Order updates by email"
+                      checked={preferences.order_update_email}
+                      onCheckedChange={() => handleToggle('order_update_email')}
+                    />
+                    <ToggleSwitch
+                      label="Push"
+                      aria-label="Order updates by push"
+                      checked={preferences.order_update_push}
+                      onCheckedChange={() => handleToggle('order_update_push')}
+                    />
                   </div>
                 </div>
 
@@ -230,9 +223,7 @@ export default function SettingsPage() {
                   <div>
                     <h4 className="font-bold text-sm text-text-primary flex items-center gap-2">
                       Security & Mandatory System Alerts
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
-                        Mandatory
-                      </span>
+                      <Badge tone="warning">Mandatory</Badge>
                     </h4>
                     <p className="text-xs text-text-secondary">
                       Security login alerts and critical account security notices cannot be disabled
@@ -240,15 +231,12 @@ export default function SettingsPage() {
                     </p>
                   </div>
                   <div className="flex items-center gap-4">
-                    <label className="flex items-center gap-2 text-xs font-semibold text-text-muted opacity-75 cursor-not-allowed">
-                      <input
-                        type="checkbox"
-                        checked={true}
-                        disabled
-                        className="w-4 h-4 text-primary rounded border-border focus:ring-primary"
-                      />
-                      Email (Required)
-                    </label>
+                    <ToggleSwitch
+                      label="Email (Required)"
+                      aria-label="Security alerts by email (required)"
+                      checked
+                      disabled
+                    />
                   </div>
                 </div>
               </div>
@@ -259,17 +247,16 @@ export default function SettingsPage() {
                   size="md"
                   onClick={handleSavePreferences}
                   isLoading={isSavingNotifs}
-                  className="gap-2"
                 >
                   <Save className="w-4 h-4" /> Save Notification Preferences
                 </Button>
               </div>
-            </div>
+            </CardContainer>
 
             {/* SECURITY & PASSWORD SECTION */}
-            <div className="p-6 md:p-8 rounded-lg border border-border bg-background-primary shadow-xs space-y-6">
+            <CardContainer className="md:p-8 space-y-6">
               <div className="flex items-center gap-3 border-b border-border pb-4">
-                <div className="p-2 rounded-md bg-emerald-50 text-emerald-600">
+                <div className="p-2 rounded-md bg-green-50 text-success">
                   <Shield className="w-5 h-5" />
                 </div>
                 <div>
@@ -306,12 +293,12 @@ export default function SettingsPage() {
                 />
 
                 <div className="pt-2">
-                  <Button type="submit" variant="outline" size="md" className="gap-2">
+                  <Button type="submit" variant="outline" size="md">
                     <Lock className="w-4 h-4" /> Update Password
                   </Button>
                 </div>
               </form>
-            </div>
+            </CardContainer>
           </div>
         )}
       </div>
