@@ -99,6 +99,8 @@ jobs:
         env:
           MYSQL_PWD: ci_only
         run: |
+          # Show SQL errors on the run summary page
+          exec 2> >(sed "s/^/::error::/")
           mysql -h 127.0.0.1 -u root < "database/expertconnect_buyer_schema claude.sql"
           mysql -h 127.0.0.1 -u root < "database/expertconnect_buyer_data Claude.sql"
       - name: Start API
@@ -126,4 +128,4 @@ jobs:
           test "$(curl -s -o /dev/null -w '%{http_code}' "$API/requests")" = 401
       - name: Show API log
         if: failure()
-        run: cat "$RUNNER_TEMP/api.log"
+        run: cat "$RUNNER_TEMP/api.log" || true
