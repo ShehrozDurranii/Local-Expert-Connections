@@ -1,14 +1,10 @@
 import React from 'react';
 import Link from 'next/link';
-import { MapPin, Calendar, DollarSign, ArrowRight } from 'lucide-react';
-import { STATUS_MAP } from '@/constants/status';
+import { MapPin, Calendar, Banknote, ArrowRight } from 'lucide-react';
+import { StatusBadge } from '@/components/data-display/StatusBadge';
+import { CardContainer } from '@/components/layouts/CardContainer';
 
 export function RequestCard({ request }) {
-  const statusInfo = STATUS_MAP[request.status?.toLowerCase()] || {
-    label: request.status || 'Draft',
-    badgeClass: 'bg-slate-100 text-slate-700 border-slate-200',
-  };
-
   const formattedDate = request.created_at
     ? new Date(request.created_at).toLocaleDateString('en-US', {
         month: 'short',
@@ -18,17 +14,13 @@ export function RequestCard({ request }) {
     : 'Recently';
 
   return (
-    <div className="p-6 rounded-lg border border-border bg-background-primary hover:border-primary/50 transition-all flex flex-col justify-between shadow-xs">
+    <CardContainer className="hover:border-primary/50 transition-all flex flex-col justify-between">
       <div>
         <div className="flex items-start justify-between gap-3 mb-3">
           <h3 className="font-bold text-lg text-text-primary line-clamp-1">
             {request.title || request.category}
           </h3>
-          <span
-            className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${statusInfo.badgeClass}`}
-          >
-            {statusInfo.label}
-          </span>
+          <StatusBadge status={request.status} />
         </div>
 
         <p className="text-sm text-text-secondary line-clamp-2 mb-4">
@@ -37,7 +29,7 @@ export function RequestCard({ request }) {
 
         <div className="grid grid-cols-2 gap-2 text-xs text-text-muted mb-4 pt-3 border-t border-border/50">
           <div className="flex items-center gap-1.5">
-            <DollarSign className="w-4 h-4 text-primary shrink-0" />
+            <Banknote className="w-4 h-4 text-primary shrink-0" />
             <span className="font-semibold text-text-primary">
               PKR {Number(request.budget || 0).toLocaleString()}
             </span>
@@ -61,6 +53,6 @@ export function RequestCard({ request }) {
           View Details <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
-    </div>
+    </CardContainer>
   );
 }

@@ -9,10 +9,11 @@ import * as z from 'zod';
 import { toast } from 'sonner';
 import { ArrowLeft, Send } from 'lucide-react';
 import { BuyerLayout } from '@/components/layouts/BuyerLayout';
+import { CardContainer } from '@/components/layouts/CardContainer';
 import { TextInput } from '@/components/forms/TextInput';
 import { Textarea } from '@/components/forms/Textarea';
 import { Select } from '@/components/forms/Select';
-import { Button } from '@/components/foundation/Button';
+import { Button, buttonVariants } from '@/components/foundation/Button';
 import { authService } from '@/services/auth.service';
 import { profileService } from '@/services/profile.service';
 import { requestService } from '@/services/request.service';
@@ -112,16 +113,18 @@ export default function CreateRequestPage() {
             href="/requests"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-text-muted hover:text-primary mb-2 transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5" /> Back to Requests
+            <ArrowLeft className="w-4 h-4" /> Back to Requests
           </Link>
-          <h1 className="text-2xl font-bold text-text-primary">Create New Service Request</h1>
+          <h1 className="text-2xl md:text-4xl font-bold text-text-primary">
+            Create New Service Request
+          </h1>
           <p className="text-sm text-text-secondary">
             Fill out the details below to publish your request to verified local experts.
           </p>
         </div>
 
         {/* FORM CONTAINER */}
-        <div className="p-6 md:p-8 rounded-lg border border-border bg-background-primary shadow-xs">
+        <CardContainer className="md:p-8">
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <Select
@@ -179,23 +182,15 @@ export default function CreateRequestPage() {
             />
 
             <div className="pt-4 border-t border-border flex items-center justify-end gap-3">
-              <Link href="/requests">
-                <Button variant="ghost" size="md">
-                  Cancel
-                </Button>
+              <Link href="/requests" className={buttonVariants({ variant: 'outline' })}>
+                Cancel
               </Link>
-              <Button
-                type="submit"
-                variant="primary"
-                size="md"
-                isLoading={isLoading}
-                className="gap-2"
-              >
+              <Button type="submit" variant="primary" size="md" isLoading={isLoading}>
                 <Send className="w-4 h-4" /> Submit Request
               </Button>
             </div>
           </form>
-        </div>
+        </CardContainer>
       </div>
     </BuyerLayout>
   );

@@ -1,30 +1,30 @@
 import React from 'react';
-import { DollarSign, Clock, CheckCircle, XCircle } from 'lucide-react';
-import { Button } from '@/components/foundation/Button';
+import Link from 'next/link';
+import { Clock } from 'lucide-react';
+import { StatusBadge } from '@/components/data-display/StatusBadge';
+import { Avatar } from '@/components/foundation/Avatar';
+import { buttonVariants } from '@/components/foundation/Button';
+import { CardContainer } from '@/components/layouts/CardContainer';
 
-export function OfferCard({ offer, onAccept, onDecline, isProcessing }) {
+/** Links to the offer on its request page. `actions` replaces that link where the offer is already open. */
+export function OfferCard({ offer, actions }) {
   const expertName = offer.expert_name || offer.expert?.name || 'Local Expert';
   const price = offer.price || offer.offered_price || 0;
-  const status = offer.status?.toLowerCase() || 'pending';
 
   return (
-    <div className="p-6 rounded-lg border border-border bg-background-primary shadow-xs space-y-4">
+    <CardContainer className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 font-bold text-sm flex items-center justify-center">
-            {expertName.slice(0, 2).toUpperCase()}
-          </div>
-          <div>
-            <h4 className="font-bold text-text-primary text-base">{expertName}</h4>
-          </div>
+          <Avatar name={expertName} />
+          <h4 className="font-bold text-text-primary text-base">{expertName}</h4>
+          <StatusBadge status={offer.status} />
         </div>
 
         <div className="flex items-center gap-4 text-right">
           <div>
             <div className="text-xs text-text-muted">Price Quote</div>
-            <div className="text-xl font-extrabold text-primary flex items-center justify-end">
-              <DollarSign className="w-5 h-5 shrink-0" />
-              <span>PKR {Number(price).toLocaleString()}</span>
+            <div className="text-xl font-bold text-primary">
+              PKR {Number(price).toLocaleString()}
             </div>
           </div>
         </div>
@@ -42,40 +42,17 @@ export function OfferCard({ offer, onAccept, onDecline, isProcessing }) {
           </span>
         </div>
 
-        {status === 'pending' && (
-          <div className="flex items-center gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              className="border-red-200 text-error hover:bg-red-50"
-              onClick={() => onDecline(offer.offer_id || offer.id)}
-              disabled={isProcessing}
-            >
-              <XCircle className="w-4 h-4 mr-1" /> Decline
-            </Button>
-            <Button
-              variant="success"
-              size="sm"
-              onClick={() => onAccept(offer.offer_id || offer.id)}
-              isLoading={isProcessing}
-            >
-              <CheckCircle className="w-4 h-4 mr-1" /> Accept Offer
-            </Button>
-          </div>
-        )}
-
-        {status === 'accepted' && (
-          <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold border border-emerald-200 text-xs">
-            ✓ Accepted
-          </span>
-        )}
-
-        {status === 'declined' && (
-          <span className="px-3 py-1 rounded-full bg-red-50 text-red-700 font-bold border border-red-200 text-xs">
-            Declined
-          </span>
+        {actions === undefined ? (
+          <Link
+            href={`/requests/${offer.request_id}#offer-${offer.id}`}
+            className={buttonVariants({ size: 'sm' })}
+          >
+            View Offer
+          </Link>
+        ) : (
+          actions
         )}
       </div>
-    </div>
+    </CardContainer>
   );
 }

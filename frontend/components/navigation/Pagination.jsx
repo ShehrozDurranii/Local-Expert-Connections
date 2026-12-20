@@ -19,7 +19,7 @@ export function Pagination({ page = 1, totalPages = 1, onPageChange }) {
           disabled={page <= 1}
           onClick={() => onPageChange(page - 1)}
         >
-          <ChevronLeft className="w-4 h-4 mr-1" /> Previous
+          <ChevronLeft className="w-4 h-4" /> Previous
         </Button>
 
         <Button
@@ -28,7 +28,7 @@ export function Pagination({ page = 1, totalPages = 1, onPageChange }) {
           disabled={page >= totalPages}
           onClick={() => onPageChange(page + 1)}
         >
-          Next <ChevronRight className="w-4 h-4 ml-1" />
+          Next <ChevronRight className="w-4 h-4" />
         </Button>
       </div>
     </div>

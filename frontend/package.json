@@ -3,10 +3,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint app/ services/"
+    "lint": "eslint app/ components/ services/"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.7.1",
+    "@radix-ui/react-alert-dialog": "^1.2.6",
+    "@radix-ui/react-switch": "^1.4.6",
     "@tailwindcss/postcss": "^4.3.3",
     "autoprefixer": "^10.5.4",
     "axios": "^1.7.0",

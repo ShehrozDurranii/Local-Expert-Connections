@@ -6,7 +6,7 @@
   "scripts": {
     "prepare": "husky",
     "lint": "npm run lint:frontend && npm run lint:backend",
-    "lint:frontend": "cd frontend && npx eslint app/ services/",
+    "lint:frontend": "cd frontend && npx eslint app/ components/ services/",
     "lint:backend": "cd backend && npx eslint src/",
     "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md,yml,yaml,css}\"",
     "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx,json,md,yml,yaml,css}\""

@@ -10,6 +10,7 @@ import { toast } from 'sonner';
 import { ShieldCheck, Lock, Mail } from 'lucide-react';
 import { TextInput } from '@/components/forms/TextInput';
 import { Button } from '@/components/foundation/Button';
+import { CardContainer } from '@/components/layouts/CardContainer';
 import { authService } from '@/services/auth.service';
 
 const loginSchema = z.object({
@@ -78,13 +79,15 @@ export default function LoginPage() {
           <ShieldCheck className="w-8 h-8 text-primary" />
           <span>Local Expert-Connect</span>
         </Link>
-        <h2 className="mt-4 text-2xl font-bold text-text-primary tracking-tight">Welcome back</h2>
+        <h2 className="mt-4 text-2xl md:text-4xl font-bold text-text-primary tracking-tight">
+          Welcome back
+        </h2>
         <p className="mt-1 text-sm text-text-secondary">
           Log in to your buyer portal account to manage service requests & offers
         </p>
       </div>
 
-      <div className="w-full max-w-md bg-background-primary p-8 rounded-lg border border-border shadow-md">
+      <CardContainer className="w-full max-w-md p-8">
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           <TextInput
             label="Email or Phone Number"
@@ -120,7 +123,7 @@ export default function LoginPage() {
             Register now
           </Link>
         </div>
-      </div>
+      </CardContainer>
     </div>
   );
 }

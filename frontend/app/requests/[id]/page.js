@@ -4,18 +4,29 @@ import React, { useState, useEffect, use } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
-import { ArrowLeft, MapPin, Calendar, DollarSign, Tag, Ban, ExternalLink } from 'lucide-react';
+import {
+  ArrowLeft,
+  MapPin,
+  Calendar,
+  Tag,
+  Ban,
+  CheckCircle,
+  ExternalLink,
+  XCircle,
+} from 'lucide-react';
 import { BuyerLayout } from '@/components/layouts/BuyerLayout';
+import { CardContainer } from '@/components/layouts/CardContainer';
 import { OfferCard } from '@/components/marketplace/OfferCard';
+import { StatusBadge } from '@/components/data-display/StatusBadge';
 import { EmptyState } from '@/components/data-display/EmptyState';
 import { CardSkeleton } from '@/components/feedback/SkeletonLoader';
+import { ConfirmationDialog } from '@/components/feedback/ConfirmationDialog';
 import { ErrorAlert } from '@/components/feedback/ErrorAlert';
 import { Button } from '@/components/foundation/Button';
 import { authService } from '@/services/auth.service';
 import { profileService } from '@/services/profile.service';
 import { requestService } from '@/services/request.service';
 import { offerService } from '@/services/offer.service';
-import { STATUS_MAP } from '@/constants/status';
 
 export default function RequestDetailsPage({ params }) {
   const unwrappedParams = use(params);
@@ -64,8 +75,14 @@ export default function RequestDetailsPage({ params }) {
     }
   }, [requestId]);
 
+  // Links from the offers page point at one offer, which only exists once loading has finished.
+  useEffect(() => {
+    if (!isLoading && window.location.hash) {
+      document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+    }
+  }, [isLoading]);
+
   const handleCancelRequest = async () => {
-    if (!confirm('Are you sure you want to cancel this service request?')) return;
     setIsProcessing(true);
     try {
       const res = await requestService.cancelRequest(requestId);
@@ -109,13 +126,6 @@ export default function RequestDetailsPage({ params }) {
     }
   };
 
-  const statusInfo = request
-    ? STATUS_MAP[request.status?.toLowerCase()] || {
-        label: request.status || 'Draft',
-        badgeClass: 'bg-slate-100 text-slate-700 border-slate-200',
-      }
-    : null;
-
   return (
     <BuyerLayout buyerName={profile?.name || 'Buyer'}>
       <div className="space-y-8">
@@ -125,32 +135,29 @@ export default function RequestDetailsPage({ params }) {
             href="/requests"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-text-muted hover:text-primary mb-2 transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5" /> Back to Requests
+            <ArrowLeft className="w-4 h-4" /> Back to Requests
           </Link>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <h1 className="text-2xl font-bold text-text-primary">
+              <h1 className="text-2xl md:text-4xl font-bold text-text-primary">
                 {request?.title || request?.category || 'Service Request Details'}
               </h1>
-              {statusInfo && (
-                <span
-                  className={`px-3 py-1 rounded-full text-xs font-semibold border ${statusInfo.badgeClass}`}
-                >
-                  {statusInfo.label}
-                </span>
-              )}
+              <StatusBadge status={request?.status} />
             </div>
 
             {request && ['draft', 'submitted'].includes(request.status?.toLowerCase()) && (
-              <Button
-                variant="outline"
-                size="sm"
-                className="border-red-200 text-error hover:bg-red-50 gap-2 shrink-0"
-                onClick={handleCancelRequest}
-                isLoading={isProcessing}
-              >
-                <Ban className="w-4 h-4" /> Cancel Request
-              </Button>
+              <ConfirmationDialog
+                title="Cancel this request?"
+                description="Its status will change to Cancelled. You cannot undo this."
+                confirmLabel="Cancel Request"
+                cancelLabel="Keep Request"
+                onConfirm={handleCancelRequest}
+                trigger={
+                  <Button variant="outline" size="sm" className="shrink-0" disabled={isProcessing}>
+                    <Ban className="w-4 h-4" /> Cancel Request
+                  </Button>
+                }
+              />
             )}
           </div>
         </div>
@@ -162,15 +169,14 @@ export default function RequestDetailsPage({ params }) {
         {isLoading ? (
           <CardSkeleton />
         ) : request ? (
-          <div className="p-6 md:p-8 rounded-lg border border-border bg-background-primary shadow-xs space-y-6">
+          <CardContainer className="md:p-8 space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pb-6 border-b border-border">
               <div>
                 <div className="text-xs font-semibold text-text-muted uppercase tracking-wider mb-1">
                   Target Budget
                 </div>
-                <div className="text-xl font-extrabold text-primary flex items-center">
-                  <DollarSign className="w-5 h-5" />
-                  <span>PKR {Number(request.budget || 0).toLocaleString()}</span>
+                <div className="text-xl font-bold text-primary">
+                  PKR {Number(request.budget || 0).toLocaleString()}
                 </div>
               </div>
 
@@ -223,11 +229,11 @@ export default function RequestDetailsPage({ params }) {
                   rel="noopener noreferrer"
                   className="text-sm text-primary font-medium hover:underline inline-flex items-center gap-1"
                 >
-                  {request.item_links} <ExternalLink className="w-3.5 h-3.5" />
+                  {request.item_links} <ExternalLink className="w-4 h-4" />
                 </a>
               </div>
             )}
-          </div>
+          </CardContainer>
         ) : null}
 
         {/* OFFERS SECTION */}
@@ -245,18 +251,37 @@ export default function RequestDetailsPage({ params }) {
             <EmptyState
               icon={Tag}
               title="No Offers Received Yet"
-              description="Local experts in your city are currently reviewing your request. Offers will appear here as soon as they submit proposals."
+              description="Offers from local experts will appear here when they send them."
             />
           ) : (
             <div className="space-y-4">
               {offers.map((offer) => (
-                <OfferCard
-                  key={offer.offer_id || offer.id}
-                  offer={offer}
-                  onAccept={handleAcceptOffer}
-                  onDecline={handleDeclineOffer}
-                  isProcessing={isProcessing}
-                />
+                <div key={offer.id} id={`offer-${offer.id}`} className="scroll-mt-20">
+                  <OfferCard
+                    offer={offer}
+                    actions={
+                      offer.status === 'pending' ? (
+                        <div className="flex items-center gap-2">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => handleDeclineOffer(offer.id)}
+                            disabled={isProcessing}
+                          >
+                            <XCircle className="w-4 h-4" /> Decline
+                          </Button>
+                          <Button
+                            size="sm"
+                            onClick={() => handleAcceptOffer(offer.id)}
+                            isLoading={isProcessing}
+                          >
+                            <CheckCircle className="w-4 h-4" /> Accept Offer
+                          </Button>
+                        </div>
+                      ) : null
+                    }
+                  />
+                </div>
               ))}
             </div>
           )}

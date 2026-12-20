@@ -3,17 +3,16 @@ import { cva } from 'class-variance-authority';
 import { Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-const buttonVariants = cva(
+export const buttonVariants = cva(
   'inline-flex items-center justify-center font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none rounded-md',
   {
     variants: {
+      // The style guide allows at most four variants.
       variant: {
         primary: 'bg-primary text-white hover:bg-primary-hover active:bg-primary-active',
         secondary: 'bg-slate-100 text-slate-900 hover:bg-slate-200 active:bg-slate-300',
         outline: 'border border-border bg-transparent text-text-primary hover:bg-slate-50',
-        ghost: 'bg-transparent text-text-primary hover:bg-slate-100',
         danger: 'bg-error text-white hover:bg-red-700 active:bg-red-800',
-        success: 'bg-success text-white hover:bg-emerald-700 active:bg-emerald-800',
       },
       size: {
         sm: 'h-8 px-3 text-sm gap-1.5',
@@ -34,11 +33,16 @@ export const Button = React.forwardRef(
       <button
         ref={ref}
         type={type}
-        className={cn(buttonVariants({ variant, size, className }))}
+        className={cn(
+          buttonVariants({ variant, size, className }),
+          // The spinner takes the place of the button's own icon.
+          isLoading && '[&>svg~svg]:hidden'
+        )}
         disabled={disabled || isLoading}
+        aria-busy={isLoading || undefined}
         {...props}
       >
-        {isLoading && <Loader2 className="w-4 h-4 animate-spin" />}
+        {isLoading && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
         {children}
       </button>
     );

@@ -8,11 +8,13 @@ import { EmptyState } from '@/components/data-display/EmptyState';
 import { Pagination } from '@/components/navigation/Pagination';
 import { CardSkeleton } from '@/components/feedback/SkeletonLoader';
 import { ErrorAlert } from '@/components/feedback/ErrorAlert';
-import { Button } from '@/components/foundation/Button';
+import { buttonVariants } from '@/components/foundation/Button';
+import { SearchInput } from '@/components/forms/SearchInput';
+import { Select } from '@/components/forms/Select';
 import { authService } from '@/services/auth.service';
 import { profileService } from '@/services/profile.service';
 import { requestService } from '@/services/request.service';
-import { Search, Plus, FileText, Filter } from 'lucide-react';
+import { Plus, FileText, Filter } from 'lucide-react';
 
 const STATUS_OPTIONS = [
   { value: '', label: 'All Statuses' },
@@ -107,44 +109,34 @@ export default function RequestsPage() {
         {/* PAGE HEADER */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-text-primary">My Requests</h1>
+            <h1 className="text-2xl md:text-4xl font-bold text-text-primary">My Requests</h1>
             <p className="text-sm text-text-secondary">
               View, search, and manage all your field service and inspection requests.
             </p>
           </div>
-          <Link href="/requests/create">
-            <Button variant="primary" size="md" className="gap-2 shrink-0">
-              <Plus className="w-4 h-4" /> Create Request
-            </Button>
+          <Link href="/requests/create" className={buttonVariants({ className: 'shrink-0' })}>
+            <Plus className="w-4 h-4" /> Create Request
           </Link>
         </div>
 
         {/* SEARCH & FILTER CONTROLS */}
         <div className="flex flex-col sm:flex-row items-center gap-3 p-4 rounded-lg bg-background-primary border border-border shadow-xs">
-          <div className="relative flex-1 w-full">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by title, category, or city..."
-              className="w-full pl-9 pr-4 py-2 text-sm rounded-sm border border-border bg-background-primary text-text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent placeholder:text-text-disabled"
-            />
-          </div>
+          <SearchInput
+            label="Search requests"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search by title, category, or city..."
+          />
 
           <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
-            <Filter className="w-4 h-4 text-text-muted shrink-0" />
-            <select
+            <Filter className="w-4 h-4 text-text-muted shrink-0" aria-hidden="true" />
+            <Select
+              aria-label="Filter by status"
               value={selectedStatus}
               onChange={handleStatusChange}
-              className="w-full sm:w-44 py-2 px-3 text-sm rounded-sm border border-border bg-background-primary text-text-primary focus:outline-none focus:ring-2 focus:ring-primary"
-            >
-              {STATUS_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
+              options={STATUS_OPTIONS}
+              className="sm:w-44"
+            />
           </div>
         </div>
 
@@ -169,7 +161,7 @@ export default function RequestsPage() {
                 : 'You have not submitted any service requests yet.'
             }
             actionLabel="Create New Request"
-            onAction={() => (window.location.href = '/requests/create')}
+            actionHref="/requests/create"
           />
         ) : (
           <div className="space-y-6">

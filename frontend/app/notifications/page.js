@@ -25,7 +25,7 @@ export default function NotificationsPage() {
     <BuyerLayout buyerName={profile?.name || 'Buyer'}>
       <div className="max-w-4xl mx-auto space-y-6">
         <div>
-          <h1 className="text-2xl font-bold text-text-primary">Notifications</h1>
+          <h1 className="text-2xl md:text-4xl font-bold text-text-primary">Notifications</h1>
           <p className="text-sm text-text-secondary">
             Stay updated on your request offers, orders, and security alerts.
           </p>
@@ -35,6 +35,8 @@ export default function NotificationsPage() {
           icon={Bell}
           title="No notifications yet"
           description="When you receive expert offers or order updates, they will appear here."
+          actionLabel="View My Requests"
+          actionHref="/requests"
         />
       </div>
     </BuyerLayout>

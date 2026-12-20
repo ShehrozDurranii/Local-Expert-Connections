@@ -7,6 +7,9 @@ import * as z from 'zod';
 import { toast } from 'sonner';
 import { User, Mail, Phone, Globe, Bell, Save, ShieldCheck } from 'lucide-react';
 import { BuyerLayout } from '@/components/layouts/BuyerLayout';
+import { CardContainer } from '@/components/layouts/CardContainer';
+import { StatusBadge } from '@/components/data-display/StatusBadge';
+import { Avatar } from '@/components/foundation/Avatar';
 import { TextInput } from '@/components/forms/TextInput';
 import { Button } from '@/components/foundation/Button';
 import { CardSkeleton } from '@/components/feedback/SkeletonLoader';
@@ -96,22 +99,12 @@ export default function ProfilePage() {
     }
   };
 
-  const getInitials = (name) => {
-    if (!name) return 'B';
-    return name
-      .split(' ')
-      .map((n) => n[0])
-      .join('')
-      .toUpperCase()
-      .slice(0, 2);
-  };
-
   return (
     <BuyerLayout buyerName={profile?.name || 'Buyer'}>
       <div className="max-w-4xl mx-auto space-y-6">
         {/* HEADER */}
         <div>
-          <h1 className="text-2xl font-bold text-text-primary">Buyer Profile</h1>
+          <h1 className="text-2xl md:text-4xl font-bold text-text-primary">Buyer Profile</h1>
           <p className="text-sm text-text-secondary">
             Manage your personal profile, languages, and contact preferences.
           </p>
@@ -124,10 +117,8 @@ export default function ProfilePage() {
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* PROFILE SIDE CARD */}
-            <div className="p-6 rounded-lg border border-border bg-background-primary shadow-xs flex flex-col items-center text-center space-y-4 h-fit">
-              <div className="w-24 h-24 rounded-full bg-primary text-white font-black text-2xl flex items-center justify-center shadow-md">
-                {getInitials(profile?.name)}
-              </div>
+            <CardContainer className="flex flex-col items-center text-center space-y-4 h-fit">
+              <Avatar name={profile?.name || 'Buyer'} size="lg" />
 
               <div>
                 <h3 className="font-bold text-lg text-text-primary">{profile?.name || 'Buyer'}</h3>
@@ -137,9 +128,7 @@ export default function ProfilePage() {
               <div className="w-full pt-4 border-t border-border space-y-2 text-xs text-left">
                 <div className="flex items-center justify-between">
                   <span className="text-text-muted">Account Status:</span>
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200 capitalize">
-                    {profile?.status?.replace('_', ' ')}
-                  </span>
+                  <StatusBadge status={profile?.status} />
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-text-muted">Member Since:</span>
@@ -153,10 +142,10 @@ export default function ProfilePage() {
                   </span>
                 </div>
               </div>
-            </div>
+            </CardContainer>
 
             {/* EDIT PROFILE FORM */}
-            <div className="lg:col-span-2 p-6 md:p-8 rounded-lg border border-border bg-background-primary shadow-xs">
+            <CardContainer className="lg:col-span-2 md:p-8">
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                 <h3 className="text-base font-bold text-text-primary border-b border-border pb-3">
                   Personal Information
@@ -181,7 +170,7 @@ export default function ProfilePage() {
                     label="Phone Number"
                     value={profile?.phone || ''}
                     disabled
-                    helperText="Phone number is verified"
+                    helperText="Phone number is linked to your account login"
                   />
                 </div>
 
@@ -213,18 +202,12 @@ export default function ProfilePage() {
                 />
 
                 <div className="pt-4 border-t border-border flex justify-end">
-                  <Button
-                    type="submit"
-                    variant="primary"
-                    size="md"
-                    isLoading={isSaving}
-                    className="gap-2"
-                  >
+                  <Button type="submit" variant="primary" size="md" isLoading={isSaving}>
                     <Save className="w-4 h-4" /> Save Changes
                   </Button>
                 </div>
               </form>
-            </div>
+            </CardContainer>
           </div>
         )}
       </div>
