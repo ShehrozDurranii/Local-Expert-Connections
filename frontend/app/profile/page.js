@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { toast } from 'sonner';
-import { User, Mail, Phone, Globe, Bell, Save, ShieldCheck } from 'lucide-react';
+import { Save } from 'lucide-react';
 import { BuyerLayout } from '@/components/layouts/BuyerLayout';
 import { CardContainer } from '@/components/layouts/CardContainer';
 import { StatusBadge } from '@/components/data-display/StatusBadge';
@@ -201,7 +201,7 @@ export default function ProfilePage() {
                   {...register('photo_url')}
                 />
 
-                <div className="pt-4 border-t border-border flex justify-end">
+                <div className="pt-4 border-t border-border flex flex-col sm:flex-row sm:justify-end">
                   <Button type="submit" variant="primary" size="md" isLoading={isSaving}>
                     <Save className="w-4 h-4" /> Save Changes
                   </Button>

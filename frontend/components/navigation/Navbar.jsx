@@ -6,10 +6,15 @@ import { ShieldCheck } from 'lucide-react';
 export function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background-primary/95 backdrop-blur supports-[backdrop-filter]:bg-background-primary/60">
-      <div className="max-w-container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2 font-bold text-xl text-primary">
-          <ShieldCheck className="w-6 h-6 text-primary" />
-          <span>Local Expert-Connect</span>
+      <div className="max-w-container mx-auto flex h-16 items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
+        <Link
+          href="/"
+          className="flex items-center gap-1.5 sm:gap-2 font-bold text-sm tracking-tight min-[390px]:text-base min-[390px]:tracking-normal sm:text-xl text-primary whitespace-nowrap"
+        >
+          <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6 shrink-0 text-primary" />
+          <span>
+            <span className="max-[359px]:hidden">Local </span>Expert-Connect
+          </span>
         </Link>
 
         <nav
@@ -27,7 +32,7 @@ export function Navbar() {
           </Link>
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <Link href="/login" className={buttonVariants({ variant: 'outline', size: 'sm' })}>
             Login
           </Link>

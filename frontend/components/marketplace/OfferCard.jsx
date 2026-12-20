@@ -20,7 +20,7 @@ export function OfferCard({ offer, actions }) {
           <StatusBadge status={offer.status} />
         </div>
 
-        <div className="flex items-center gap-4 text-right">
+        <div className="flex items-center gap-4 sm:text-right">
           <div>
             <div className="text-xs text-text-muted">Price Quote</div>
             <div className="text-xl font-bold text-primary">

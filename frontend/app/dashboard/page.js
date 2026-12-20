@@ -14,7 +14,14 @@ import { profileService } from '@/services/profile.service';
 import { requestService } from '@/services/request.service';
 import { offerService } from '@/services/offer.service';
 import { orderService } from '@/services/order.service';
-import { FileText, Tag, CheckCircle2, Plus, Clock } from 'lucide-react';
+import {
+  ArrowRight,
+  ClipboardCheck,
+  ClipboardClock,
+  ClipboardList,
+  Handshake,
+  Plus,
+} from 'lucide-react';
 
 export default function DashboardPage() {
   const [profile, setProfile] = useState(null);
@@ -75,7 +82,7 @@ export default function DashboardPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-lg bg-primary text-white shadow-xs">
           <div>
             <h1 className="text-2xl md:text-4xl font-bold">
-              Welcome back, {profile?.name || 'Valued Buyer'} 👋
+              Welcome back, {profile?.name || 'Valued Buyer'}
             </h1>
             <p className="text-blue-100 text-sm mt-1">
               Manage your local inspection requests, review expert quotes, and track active orders.
@@ -94,26 +101,18 @@ export default function DashboardPage() {
           <StatisticsCard
             title="Total Requests"
             value={showStat(totalRequests)}
-            icon={FileText}
-            colorClass="bg-blue-50 text-primary"
+            icon={ClipboardList}
           />
           <StatisticsCard
             title="Active Requests"
             value={showStat(activeRequests)}
-            icon={Clock}
-            colorClass="bg-amber-50 text-warning"
+            icon={ClipboardClock}
           />
-          <StatisticsCard
-            title="Offers Received"
-            value={showStat(offerCount)}
-            icon={Tag}
-            colorClass="bg-sky-50 text-info"
-          />
+          <StatisticsCard title="Offers Received" value={showStat(offerCount)} icon={Handshake} />
           <StatisticsCard
             title="Completed Services"
             value={showStat(completedServices)}
-            icon={CheckCircle2}
-            colorClass="bg-green-50 text-success"
+            icon={ClipboardCheck}
           />
         </div>
 
@@ -122,11 +121,14 @@ export default function DashboardPage() {
 
         {/* RECENT REQUESTS SECTION */}
         <div className="space-y-4">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <h2 className="text-xl font-bold text-text-primary">Recent Requests</h2>
             {requests.length > 0 && (
-              <Link href="/requests" className="text-sm font-semibold text-primary hover:underline">
-                View All Requests &rarr;
+              <Link
+                href="/requests"
+                className="inline-flex items-center gap-1 shrink-0 text-sm font-semibold text-primary hover:underline"
+              >
+                View All Requests <ArrowRight className="w-4 h-4" />
               </Link>
             )}
           </div>
@@ -138,7 +140,7 @@ export default function DashboardPage() {
             </div>
           ) : error ? null : requests.length === 0 ? (
             <EmptyState
-              icon={FileText}
+              icon={ClipboardList}
               title="No Requests Created Yet"
               description="You haven't posted any inspection or verification requests yet. Post a request to receive offers from verified experts."
               actionLabel="Create Your First Request"

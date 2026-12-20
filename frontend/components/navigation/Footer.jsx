@@ -6,10 +6,13 @@ export function Footer() {
   return (
     <footer className="border-t border-border bg-background-secondary text-text-secondary">
       <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr_1fr_1fr] xl:grid-cols-4 gap-8">
           <div className="space-y-4 md:col-span-1">
-            <Link href="/" className="flex items-center gap-2 font-bold text-lg text-primary">
-              <ShieldCheck className="w-6 h-6" />
+            <Link
+              href="/"
+              className="flex items-center gap-2 font-bold text-lg text-primary whitespace-nowrap"
+            >
+              <ShieldCheck className="w-6 h-6 shrink-0" />
               <span>Local Expert-Connect</span>
             </Link>
             <p className="text-sm text-text-muted">

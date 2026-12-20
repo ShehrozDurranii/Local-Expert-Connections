@@ -14,7 +14,7 @@ import { Select } from '@/components/forms/Select';
 import { authService } from '@/services/auth.service';
 import { profileService } from '@/services/profile.service';
 import { requestService } from '@/services/request.service';
-import { Plus, FileText, Filter } from 'lucide-react';
+import { Plus, ClipboardList, Filter } from 'lucide-react';
 
 const STATUS_OPTIONS = [
   { value: '', label: 'All Statuses' },
@@ -153,7 +153,7 @@ export default function RequestsPage() {
           </div>
         ) : error ? null : filteredRequests.length === 0 ? (
           <EmptyState
-            icon={FileText}
+            icon={ClipboardList}
             title={selectedStatus ? `No ${selectedStatus} requests found` : 'No requests found'}
             description={
               selectedStatus
