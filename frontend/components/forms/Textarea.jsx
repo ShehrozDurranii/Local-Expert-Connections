@@ -17,7 +17,7 @@ export const Textarea = React.forwardRef(
           id={textareaId}
           rows={rows}
           className={cn(
-            'flex w-full rounded-md border border-border bg-background-primary px-3 py-2 text-sm text-text-primary placeholder:text-text-disabled focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent disabled:cursor-not-allowed disabled:opacity-50 transition-all',
+            'flex w-full rounded-sm border border-border bg-background-primary px-3 py-2 text-sm text-text-primary placeholder:text-text-disabled focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent disabled:cursor-not-allowed disabled:opacity-50 transition-all',
             error && 'border-error focus:ring-error',
             className
           )}

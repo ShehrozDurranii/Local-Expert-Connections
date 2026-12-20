@@ -11,42 +11,60 @@ import {
   FileCheck,
   Wrench,
   ShieldCheck,
-  CheckCircle2,
-  Users,
-  Award,
+  LayoutGrid,
+  MapPin,
+  Wallet,
   ArrowRight,
 } from 'lucide-react';
 
+// Same categories a buyer can pick on the Create Request page.
 const CATEGORIES = [
   {
     icon: Car,
     title: 'Vehicle Inspection',
-    description: 'Physical pre-purchase inspection of cars, bikes, & commercial vehicles.',
-    count: '24+',
+    description: 'Pre-purchase checks for cars and bikes.',
   },
   {
     icon: Home,
-    title: 'Real Estate & Property',
-    description: 'Site verification, property condition audit, and location check.',
-    count: '18+',
+    title: 'Property Viewing',
+    description: 'House or apartment viewing with a condition report.',
   },
   {
     icon: Laptop,
-    title: 'Electronics & Hardware',
-    description: 'Verification of used laptops, smartphones, & specialized machinery.',
-    count: '30+',
+    title: 'Electronics Inspection',
+    description: 'Inspection of laptops, phones, and gadgets before you buy.',
   },
   {
     icon: FileCheck,
-    title: 'Document & Legal Verification',
-    description: 'Physical verification of certificates, deeds, and official papers.',
-    count: '15+',
+    title: 'Document Collection',
+    description: 'Pickup of legal or official documents.',
   },
   {
     icon: Wrench,
-    title: 'Custom Field Inspection',
-    description: 'Tailored local verification requests specified by you.',
-    count: '40+',
+    title: 'Custom Request',
+    description: 'Any local task the other categories do not cover.',
+  },
+];
+
+// Every number here must be true of the app. Update the city count with the Create Request page.
+const FACTS = [
+  {
+    icon: LayoutGrid,
+    colorClass: 'bg-blue-50 text-primary',
+    value: CATEGORIES.length,
+    label: 'Service Categories',
+  },
+  {
+    icon: MapPin,
+    colorClass: 'bg-emerald-50 text-success',
+    value: 6,
+    label: 'Cities to Choose From',
+  },
+  {
+    icon: Wallet,
+    colorClass: 'bg-amber-50 text-warning',
+    value: 'PKR 0',
+    label: 'To Post a Request',
   },
 ];
 
@@ -73,17 +91,14 @@ const STEPS = [
   },
 ];
 
-const TESTIMONIALS = [
+const BENEFITS = [
   {
-    quote:
-      'Found a qualified mechanic in Lahore to inspect a used car before I bought it remotely. Saved me from a bad purchase!',
-    author: 'Zainab Ahmed',
-    role: 'Verified Buyer',
+    title: 'Set Your Own Terms',
+    description: 'You choose the budget, the city, and the deadline for every request.',
   },
   {
-    quote: 'Fast turnaround and clear proof photos. Escrow protection gave me total peace of mind.',
-    author: 'Bilal Hassan',
-    role: 'Verified Buyer',
+    title: 'Compare Before You Commit',
+    description: 'See the price, timeline, and notes on each offer, then accept or decline it.',
   },
 ];
 
@@ -109,37 +124,19 @@ export default function LandingPage() {
 
           <SearchBar />
 
-          {/* STATS STRIP */}
+          {/* FACTS STRIP */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-16 pt-8 border-t border-border/60 w-full max-w-3xl">
-            <div className="flex items-center justify-center gap-3 text-left">
-              <div className="p-2.5 rounded-lg bg-blue-50 text-primary">
-                <Users className="w-6 h-6" />
+            {FACTS.map(({ icon: Icon, colorClass, value, label }) => (
+              <div key={label} className="flex items-center justify-center gap-3 text-left">
+                <div className={`p-2.5 rounded-md ${colorClass}`}>
+                  <Icon className="w-6 h-6" />
+                </div>
+                <div>
+                  <div className="text-xl font-bold text-text-primary">{value}</div>
+                  <div className="text-xs text-text-muted">{label}</div>
+                </div>
               </div>
-              <div>
-                <div className="text-xl font-bold text-text-primary">500+</div>
-                <div className="text-xs text-text-muted">Verified Experts</div>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-center gap-3 text-left">
-              <div className="p-2.5 rounded-lg bg-emerald-50 text-success">
-                <CheckCircle2 className="w-6 h-6" />
-              </div>
-              <div>
-                <div className="text-xl font-bold text-text-primary">100%</div>
-                <div className="text-xs text-text-muted">Escrow Protected</div>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-center gap-3 text-left">
-              <div className="p-2.5 rounded-lg bg-amber-50 text-warning">
-                <Award className="w-6 h-6" />
-              </div>
-              <div>
-                <div className="text-xl font-bold text-text-primary">4.9 / 5</div>
-                <div className="text-xs text-text-muted">Buyer Satisfaction</div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -173,7 +170,6 @@ export default function LandingPage() {
                 icon={cat.icon}
                 title={cat.title}
                 description={cat.description}
-                count={cat.count}
               />
             ))}
           </div>
@@ -191,8 +187,7 @@ export default function LandingPage() {
               How Local Expert-Connect Works
             </h2>
             <p className="text-text-secondary text-sm sm:text-base">
-              A transparent 4-step workflow designed to guarantee safety, quality, and
-              accountability.
+              A transparent 4-step workflow, from request to finished job.
             </p>
           </div>
 
@@ -200,7 +195,7 @@ export default function LandingPage() {
             {STEPS.map((s, i) => (
               <div
                 key={i}
-                className="relative p-6 rounded-xl bg-background-primary border border-border flex flex-col"
+                className="relative p-6 rounded-lg bg-background-primary border border-border flex flex-col"
               >
                 <div className="text-3xl font-black text-primary/20 mb-3">{s.step}</div>
                 <h3 className="text-lg font-bold text-text-primary mb-2">{s.title}</h3>
@@ -211,27 +206,29 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* TESTIMONIALS */}
+      {/* BENEFITS */}
       <section
-        id="testimonials"
+        id="benefits"
         className="py-16 md:py-20 bg-background-primary border-t border-border/40"
       >
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold text-text-primary mb-2">
-              Trusted by Buyers Across Cities
+              You Stay in Control
             </h2>
             <p className="text-text-secondary text-sm">
-              See how Local Expert-Connect delivers reliable local verifications.
+              What you decide as a buyer on Local Expert-Connect.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {TESTIMONIALS.map((t, i) => (
-              <div key={i} className="p-6 rounded-xl bg-background-secondary border border-border">
-                <p className="text-sm text-text-secondary italic mb-4">&quot;{t.quote}&quot;</p>
-                <div className="font-semibold text-text-primary text-sm">{t.author}</div>
-                <div className="text-xs text-text-muted">{t.role}</div>
+            {BENEFITS.map((b) => (
+              <div
+                key={b.title}
+                className="p-6 rounded-lg bg-background-secondary border border-border"
+              >
+                <h3 className="text-lg font-semibold text-text-primary mb-2">{b.title}</h3>
+                <p className="text-sm text-text-secondary leading-relaxed">{b.description}</p>
               </div>
             ))}
           </div>

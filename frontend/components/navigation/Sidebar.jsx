@@ -80,7 +80,7 @@ export function Sidebar({ isOpen, onClose }) {
                   href={item.href}
                   onClick={onClose}
                   className={cn(
-                    'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
+                    'flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors',
                     isActive
                       ? 'bg-primary text-white font-semibold'
                       : 'text-text-secondary hover:bg-slate-200/60 hover:text-text-primary'
@@ -98,7 +98,7 @@ export function Sidebar({ isOpen, onClose }) {
         <div className="p-4 border-t border-border">
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-error hover:bg-red-50 transition-colors"
+            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-error hover:bg-red-50 transition-colors"
           >
             <LogOut className="w-5 h-5 shrink-0" />
             <span>Logout</span>

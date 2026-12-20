@@ -3,11 +3,12 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { toast } from 'sonner';
-import { Tag, ArrowRight, Filter } from 'lucide-react';
+import { Tag, ArrowRight } from 'lucide-react';
 import { BuyerLayout } from '@/components/layouts/BuyerLayout';
 import { OfferCard } from '@/components/marketplace/OfferCard';
 import { EmptyState } from '@/components/data-display/EmptyState';
 import { CardSkeleton } from '@/components/feedback/SkeletonLoader';
+import { ErrorAlert } from '@/components/feedback/ErrorAlert';
 import { authService } from '@/services/auth.service';
 import { profileService } from '@/services/profile.service';
 import { offerService } from '@/services/offer.service';
@@ -16,6 +17,7 @@ export default function OffersPage() {
   const [profile, setProfile] = useState(null);
   const [offers, setOffers] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     async function loadOffers() {
@@ -30,12 +32,9 @@ export default function OffersPage() {
           .catch(() => null);
 
         // Fetch received offers
-        const res = await offerService.getOffersForRequest('demo-request-123');
-        if (res?.data) {
-          setOffers(res.data);
-        }
+        setOffers(await offerService.getBuyerOffers(buyerId));
       } catch (err) {
-        toast.error(err.message || 'Failed to load offers');
+        setError(err.message || 'Failed to load offers');
       } finally {
         setIsLoading(false);
       }
@@ -46,15 +45,21 @@ export default function OffersPage() {
 
   const handleAcceptOffer = async (offerId) => {
     try {
-      const res = await offerService.acceptOffer(offerId);
-      toast.success(res.message || 'Offer accepted!');
-      setOffers((prev) =>
-        prev.map((o) =>
-          o.offer_id === offerId || o.id === offerId ? { ...o, status: 'accepted' } : o
-        )
-      );
+      await offerService.acceptOffer(offerId);
+      toast.success('Offer accepted! Order created.');
+      // Accepting one offer makes the API decline the other pending offers on that request.
+      setOffers((prev) => {
+        const requestId = prev.find((o) => o.id === offerId)?.request_id;
+        return prev.map((o) => {
+          if (o.id === offerId) return { ...o, status: 'accepted' };
+          if (o.request_id === requestId && o.status === 'pending') {
+            return { ...o, status: 'declined' };
+          }
+          return o;
+        });
+      });
     } catch (err) {
-      toast.error('Failed to accept offer');
+      toast.error(err.message || 'Failed to accept offer');
     }
   };
 
@@ -68,7 +73,7 @@ export default function OffersPage() {
         )
       );
     } catch (err) {
-      toast.error('Failed to decline offer');
+      toast.error(err.message || 'Failed to decline offer');
     }
   };
 
@@ -89,6 +94,8 @@ export default function OffersPage() {
             <CardSkeleton />
             <CardSkeleton />
           </div>
+        ) : error ? (
+          <ErrorAlert message={error} />
         ) : offers.length === 0 ? (
           <EmptyState
             icon={Tag}
@@ -103,11 +110,10 @@ export default function OffersPage() {
               <div key={offer.offer_id || offer.id} className="space-y-2">
                 <div className="flex items-center justify-between text-xs text-text-muted px-1">
                   <span>
-                    Request:{' '}
-                    <strong className="text-text-primary">Pre-Purchase Vehicle Inspection</strong>
+                    Request: <strong className="text-text-primary">{offer.request.category}</strong>
                   </span>
                   <Link
-                    href="/requests/demo-request-123"
+                    href={`/requests/${offer.request_id}`}
                     className="text-primary font-semibold hover:underline inline-flex items-center gap-1"
                   >
                     View Full Request <ArrowRight className="w-3 h-3" />

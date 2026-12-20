@@ -17,21 +17,22 @@ import { authService } from '@/services/auth.service';
 import { profileService } from '@/services/profile.service';
 import { requestService } from '@/services/request.service';
 
+// IDs come from the rows in database/expertconnect_buyer_data Claude.sql
 const CATEGORIES = [
-  { value: '550e8400-e29b-41d4-a716-446655440001', label: 'Vehicle Inspection' },
-  { value: '550e8400-e29b-41d4-a716-446655440002', label: 'Real Estate & Property Audit' },
-  { value: '550e8400-e29b-41d4-a716-446655440003', label: 'Electronics & Gadget Check' },
-  { value: '550e8400-e29b-41d4-a716-446655440004', label: 'Document & Legal Verification' },
-  { value: '550e8400-e29b-41d4-a716-446655440005', label: 'Custom Field Inspection' },
+  { value: '7970f010-88d6-4f3f-8198-9a4f8ef505e3', label: 'Vehicle Inspection' },
+  { value: '2fe3cc7d-f808-41bd-b934-8d33f194fd82', label: 'Property Viewing' },
+  { value: '393a36a3-5ef8-4290-be33-85766506ecd6', label: 'Electronics Inspection' },
+  { value: '74e07eb8-98cd-4616-b90f-922329d56388', label: 'Document Collection' },
+  { value: '97ecb6f8-0b66-45ea-9486-69a3a3f33890', label: 'Custom Request' },
 ];
 
 const CITIES = [
-  { value: '550e8400-e29b-41d4-a716-446655440101', label: 'Lahore' },
-  { value: '550e8400-e29b-41d4-a716-446655440102', label: 'Karachi' },
-  { value: '550e8400-e29b-41d4-a716-446655440103', label: 'Islamabad' },
-  { value: '550e8400-e29b-41d4-a716-446655440104', label: 'Rawalpindi' },
-  { value: '550e8400-e29b-41d4-a716-446655440105', label: 'Faisalabad' },
-  { value: '550e8400-e29b-41d4-a716-446655440106', label: 'Multan' },
+  { value: '25621276-a690-4735-b170-2f91c8f65490', label: 'Lahore' },
+  { value: '3b687684-1287-434c-870a-5c5b414a67cc', label: 'Karachi' },
+  { value: '9a9fa76c-da35-495c-9820-ac0524b209da', label: 'Islamabad' },
+  { value: '6b008c75-7b90-4065-9187-091f21db1245', label: 'Rawalpindi' },
+  { value: '695456c8-a01e-4596-8c05-f382dec18b04', label: 'Faisalabad' },
+  { value: 'b06cd08e-5a6d-4624-bcfc-157b8cb0318c', label: 'Multan' },
 ];
 
 const createRequestSchema = z.object({
@@ -69,7 +70,7 @@ export default function CreateRequestPage() {
       city_id: CITIES[0].value,
       description: '',
       budget: 5000,
-      timeline: '2026-08-25',
+      timeline: '',
       item_links: '',
     },
   });
@@ -95,8 +96,7 @@ export default function CreateRequestPage() {
         toast.error(result.message || 'Failed to create request');
       }
     } catch (err) {
-      const errorMsg =
-        err.response?.data?.message || err.message || 'Failed to create request. Please try again.';
+      const errorMsg = err.message || 'Failed to create request. Please try again.';
       toast.error(errorMsg);
     } finally {
       setIsLoading(false);
@@ -121,7 +121,7 @@ export default function CreateRequestPage() {
         </div>
 
         {/* FORM CONTAINER */}
-        <div className="p-6 md:p-8 rounded-xl border border-border bg-background-primary shadow-xs">
+        <div className="p-6 md:p-8 rounded-lg border border-border bg-background-primary shadow-xs">
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <Select

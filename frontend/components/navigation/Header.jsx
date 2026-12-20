@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Menu, Bell, User } from 'lucide-react';
 
-export function Header({ onMenuClick, buyerName = 'Buyer' }) {
+export function Header({ onOpenSidebar, buyerName = 'Buyer' }) {
   const getInitials = (name) => {
     if (!name) return 'B';
     return name
@@ -19,7 +19,8 @@ export function Header({ onMenuClick, buyerName = 'Buyer' }) {
     <header className="sticky top-0 z-30 h-16 bg-background-primary/95 backdrop-blur border-b border-border px-4 sm:px-6 lg:px-8 flex items-center justify-between">
       <div className="flex items-center gap-3">
         <button
-          onClick={onMenuClick}
+          onClick={onOpenSidebar}
+          aria-label="Open menu"
           className="p-2 rounded-md text-text-muted hover:text-text-primary lg:hidden"
         >
           <Menu className="w-6 h-6" />

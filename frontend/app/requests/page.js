@@ -7,11 +7,12 @@ import { RequestCard } from '@/components/marketplace/RequestCard';
 import { EmptyState } from '@/components/data-display/EmptyState';
 import { Pagination } from '@/components/navigation/Pagination';
 import { CardSkeleton } from '@/components/feedback/SkeletonLoader';
+import { ErrorAlert } from '@/components/feedback/ErrorAlert';
 import { Button } from '@/components/foundation/Button';
 import { authService } from '@/services/auth.service';
 import { profileService } from '@/services/profile.service';
 import { requestService } from '@/services/request.service';
-import { Search, Plus, FileText, Filter, AlertCircle } from 'lucide-react';
+import { Search, Plus, FileText, Filter } from 'lucide-react';
 
 const STATUS_OPTIONS = [
   { value: '', label: 'All Statuses' },
@@ -56,7 +57,7 @@ export default function RequestsPage() {
           page: response.pagination.page || page,
           limit: response.pagination.limit || 10,
           total: response.pagination.total || 0,
-          totalPages: response.pagination.total_pages || 1,
+          totalPages: response.pagination.totalPages || 1,
         });
       }
     } catch (err) {
@@ -119,7 +120,7 @@ export default function RequestsPage() {
         </div>
 
         {/* SEARCH & FILTER CONTROLS */}
-        <div className="flex flex-col sm:flex-row items-center gap-3 p-4 rounded-xl bg-background-primary border border-border shadow-xs">
+        <div className="flex flex-col sm:flex-row items-center gap-3 p-4 rounded-lg bg-background-primary border border-border shadow-xs">
           <div className="relative flex-1 w-full">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
             <input
@@ -127,7 +128,7 @@ export default function RequestsPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by title, category, or city..."
-              className="w-full pl-9 pr-4 py-2 text-sm rounded-md border border-border bg-background-primary text-text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent placeholder:text-text-disabled"
+              className="w-full pl-9 pr-4 py-2 text-sm rounded-sm border border-border bg-background-primary text-text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent placeholder:text-text-disabled"
             />
           </div>
 
@@ -136,7 +137,7 @@ export default function RequestsPage() {
             <select
               value={selectedStatus}
               onChange={handleStatusChange}
-              className="w-full sm:w-44 py-2 px-3 text-sm rounded-md border border-border bg-background-primary text-text-primary focus:outline-none focus:ring-2 focus:ring-primary"
+              className="w-full sm:w-44 py-2 px-3 text-sm rounded-sm border border-border bg-background-primary text-text-primary focus:outline-none focus:ring-2 focus:ring-primary"
             >
               {STATUS_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -148,17 +149,7 @@ export default function RequestsPage() {
         </div>
 
         {/* ERROR STATE */}
-        {error && (
-          <div className="p-4 rounded-lg bg-red-50 border border-red-200 text-error text-sm flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <AlertCircle className="w-5 h-5 shrink-0" />
-              <span>{error}</span>
-            </div>
-            <Button variant="outline" size="sm" onClick={() => fetchRequests(1, selectedStatus)}>
-              Retry
-            </Button>
-          </div>
-        )}
+        {error && <ErrorAlert message={error} onRetry={() => fetchRequests(1, selectedStatus)} />}
 
         {/* REQUESTS LIST GRID */}
         {isLoading ? (
@@ -168,7 +159,7 @@ export default function RequestsPage() {
             <CardSkeleton />
             <CardSkeleton />
           </div>
-        ) : filteredRequests.length === 0 ? (
+        ) : error ? null : filteredRequests.length === 0 ? (
           <EmptyState
             icon={FileText}
             title={selectedStatus ? `No ${selectedStatus} requests found` : 'No requests found'}
