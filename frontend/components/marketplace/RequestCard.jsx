@@ -21,7 +21,9 @@ export function RequestCard({ request }) {
     <div className="p-6 rounded-lg border border-border bg-background-primary hover:border-primary/50 transition-all flex flex-col justify-between shadow-xs">
       <div>
         <div className="flex items-start justify-between gap-3 mb-3">
-          <h3 className="font-bold text-lg text-text-primary line-clamp-1">{request.title}</h3>
+          <h3 className="font-bold text-lg text-text-primary line-clamp-1">
+            {request.title || request.category}
+          </h3>
           <span
             className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${statusInfo.badgeClass}`}
           >

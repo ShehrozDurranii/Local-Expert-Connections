@@ -10,6 +10,7 @@ import { BuyerLayout } from '@/components/layouts/BuyerLayout';
 import { TextInput } from '@/components/forms/TextInput';
 import { Button } from '@/components/foundation/Button';
 import { CardSkeleton } from '@/components/feedback/SkeletonLoader';
+import { ErrorAlert } from '@/components/feedback/ErrorAlert';
 import { authService } from '@/services/auth.service';
 import { profileService } from '@/services/profile.service';
 import { notificationService } from '@/services/notification.service';
@@ -28,26 +29,21 @@ const passwordSchema = z
 
 export default function SettingsPage() {
   const [profile, setProfile] = useState(null);
+  const [loadError, setLoadError] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSavingNotifs, setIsSavingNotifs] = useState(false);
-  const [isUpdatingPassword, setIsUpdatingPassword] = useState(false);
 
   // Notification Toggles State
   const [preferences, setPreferences] = useState({
     offer_received_email: true,
-    offer_received_sms: false,
     offer_received_push: true,
     order_update_email: true,
-    order_update_sms: true,
     order_update_push: true,
-    security_alert_email: true, // Locked per FR-NOTIF-02
-    security_alert_push: true,
   });
 
   const {
     register,
     handleSubmit,
-    reset: resetPasswordForm,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(passwordSchema),
@@ -64,8 +60,19 @@ export default function SettingsPage() {
         if (res?.data) {
           setProfile(res.data);
         }
+
+        const prefsRes = await notificationService.getNotificationPreferences(buyerId);
+        const isOn = (type, channel) =>
+          prefsRes.data.find((p) => p.notification_type === type && p.channel === channel)
+            ?.is_enabled ?? true;
+        setPreferences({
+          offer_received_email: isOn('offer_received', 'email'),
+          offer_received_push: isOn('offer_received', 'push'),
+          order_update_email: isOn('milestone_update', 'email'),
+          order_update_push: isOn('milestone_update', 'push'),
+        });
       } catch (err) {
-        toast.error(err.message || 'Failed to load settings');
+        setLoadError(err.message || 'Failed to load settings');
       } finally {
         setIsLoading(false);
       }
@@ -75,7 +82,6 @@ export default function SettingsPage() {
   }, []);
 
   const handleToggle = (key) => {
-    if (key === 'security_alert_email') return; // Cannot disable per FR-NOTIF-02
     setPreferences((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
@@ -96,11 +102,11 @@ export default function SettingsPage() {
           channel: 'push',
           is_enabled: preferences.offer_received_push,
         },
-        {
-          notification_type: 'order_update',
-          channel: 'email',
-          is_enabled: preferences.order_update_email,
-        },
+        // The API has no single "order update" type; this toggle covers progress and reports.
+        ...['milestone_update', 'proof_submitted'].flatMap((notification_type) => [
+          { notification_type, channel: 'email', is_enabled: preferences.order_update_email },
+          { notification_type, channel: 'push', is_enabled: preferences.order_update_push },
+        ]),
         { notification_type: 'security_alert', channel: 'email', is_enabled: true },
       ];
 
@@ -117,18 +123,9 @@ export default function SettingsPage() {
     }
   };
 
-  const onPasswordSubmit = async (data) => {
-    setIsUpdatingPassword(true);
-    try {
-      // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 800));
-      toast.success('Password updated successfully!');
-      resetPasswordForm();
-    } catch (err) {
-      toast.error('Failed to update password');
-    } finally {
-      setIsUpdatingPassword(false);
-    }
+  // No password endpoint exists in the API yet, so never claim the password changed.
+  const onPasswordSubmit = () => {
+    toast.error('Password change is not available yet. Your password was not changed.');
   };
 
   return (
@@ -144,6 +141,8 @@ export default function SettingsPage() {
 
         {isLoading ? (
           <CardSkeleton />
+        ) : loadError ? (
+          <ErrorAlert message={loadError} />
         ) : (
           <div className="space-y-8">
             {/* NOTIFICATION PREFERENCES SECTION */}
@@ -307,13 +306,7 @@ export default function SettingsPage() {
                 />
 
                 <div className="pt-2">
-                  <Button
-                    type="submit"
-                    variant="outline"
-                    size="md"
-                    isLoading={isUpdatingPassword}
-                    className="gap-2"
-                  >
+                  <Button type="submit" variant="outline" size="md" className="gap-2">
                     <Lock className="w-4 h-4" /> Update Password
                   </Button>
                 </div>

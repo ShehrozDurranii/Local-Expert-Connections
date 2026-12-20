@@ -32,6 +32,14 @@ api.interceptors.response.use(
       // Never settle: the services would turn an error into sample data while the page unloads.
       return new Promise(() => {});
     }
+    const data = error.response?.data;
+    if (!error.response) {
+      error.message = 'Cannot reach the server. Check your connection and try again.';
+    } else if (error.response.status >= 500) {
+      error.message = 'Something went wrong on our side. Please try again.';
+    } else {
+      error.message = data?.errors?.[0]?.message || data?.message || error.message;
+    }
     return Promise.reject(error);
   }
 );

@@ -1,5 +1,5 @@
 import React from 'react';
-import { DollarSign, Clock, Star, CheckCircle, XCircle } from 'lucide-react';
+import { DollarSign, Clock, CheckCircle, XCircle } from 'lucide-react';
 import { Button } from '@/components/foundation/Button';
 
 export function OfferCard({ offer, onAccept, onDecline, isProcessing }) {
@@ -16,13 +16,6 @@ export function OfferCard({ offer, onAccept, onDecline, isProcessing }) {
           </div>
           <div>
             <h4 className="font-bold text-text-primary text-base">{expertName}</h4>
-            <div className="flex items-center gap-2 text-xs text-text-muted mt-0.5">
-              <span className="flex items-center gap-1 text-amber-500 font-semibold">
-                <Star className="w-3.5 h-3.5 fill-current" /> {offer.rating || '4.9'}
-              </span>
-              <span>•</span>
-              <span>{offer.completed_jobs || '12'} jobs completed</span>
-            </div>
           </div>
         </div>
 
@@ -38,15 +31,14 @@ export function OfferCard({ offer, onAccept, onDecline, isProcessing }) {
       </div>
 
       <div className="text-sm text-text-secondary leading-relaxed">
-        {offer.notes || offer.proposal_text || 'No proposal notes provided.'}
+        {offer.scope_notes || 'No proposal notes provided.'}
       </div>
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-border/50 text-xs">
         <div className="flex items-center gap-2 text-text-muted">
           <Clock className="w-4 h-4 text-primary shrink-0" />
           <span>
-            Proposed Timeline:{' '}
-            <strong className="text-text-primary">{offer.delivery_days || '3'} days</strong>
+            Proposed Timeline: <strong className="text-text-primary">{offer.eta}</strong>
           </span>
         </div>
 

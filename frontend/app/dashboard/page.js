@@ -7,15 +7,18 @@ import { StatisticsCard } from '@/components/marketplace/StatisticsCard';
 import { RequestCard } from '@/components/marketplace/RequestCard';
 import { EmptyState } from '@/components/data-display/EmptyState';
 import { CardSkeleton } from '@/components/feedback/SkeletonLoader';
+import { ErrorAlert } from '@/components/feedback/ErrorAlert';
 import { Button } from '@/components/foundation/Button';
 import { authService } from '@/services/auth.service';
 import { profileService } from '@/services/profile.service';
 import { requestService } from '@/services/request.service';
-import { FileText, Tag, CheckCircle2, Plus, Clock, AlertCircle } from 'lucide-react';
+import { offerService } from '@/services/offer.service';
+import { FileText, Tag, CheckCircle2, Plus, Clock } from 'lucide-react';
 
 export default function DashboardPage() {
   const [profile, setProfile] = useState(null);
   const [requests, setRequests] = useState([]);
+  const [offerCount, setOfferCount] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -33,10 +36,13 @@ export default function DashboardPage() {
           setProfile(profileRes.data);
         }
 
-        const requestsRes = await requestService.getBuyerRequests(buyerId).catch(() => null);
+        const requestsRes = await requestService.getBuyerRequests(buyerId);
         if (requestsRes?.data) {
           setRequests(requestsRes.data);
         }
+
+        const offers = await offerService.getBuyerOffers(buyerId);
+        setOfferCount(offers.length);
       } catch (err) {
         setError(err.message || 'Failed to load dashboard data');
       } finally {
@@ -47,6 +53,7 @@ export default function DashboardPage() {
     loadDashboardData();
   }, []);
 
+  const showStat = (value) => (isLoading ? '...' : error ? '—' : value);
   const totalRequests = requests.length;
   const activeRequests = requests.filter((r) =>
     ['submitted', 'offered', 'accepted', 'in_progress', 'funded'].includes(r.status?.toLowerCase())
@@ -77,42 +84,32 @@ export default function DashboardPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <StatisticsCard
             title="Total Requests"
-            value={isLoading ? '...' : totalRequests}
+            value={showStat(totalRequests)}
             icon={FileText}
             colorClass="bg-blue-50 text-primary"
           />
           <StatisticsCard
             title="Active Requests"
-            value={isLoading ? '...' : activeRequests}
+            value={showStat(activeRequests)}
             icon={Clock}
             colorClass="bg-amber-50 text-warning"
           />
           <StatisticsCard
             title="Offers Received"
-            value={isLoading ? '...' : '0'}
+            value={showStat(offerCount)}
             icon={Tag}
             colorClass="bg-indigo-50 text-indigo-600"
           />
           <StatisticsCard
             title="Completed Services"
-            value={isLoading ? '...' : completedServices}
+            value={showStat(completedServices)}
             icon={CheckCircle2}
             colorClass="bg-emerald-50 text-success"
           />
         </div>
 
         {/* ERROR STATE */}
-        {error && (
-          <div className="p-4 rounded-md bg-red-50 border border-red-200 text-error text-sm flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <AlertCircle className="w-5 h-5 shrink-0" />
-              <span>{error}</span>
-            </div>
-            <Button variant="outline" size="sm" onClick={() => window.location.reload()}>
-              Retry
-            </Button>
-          </div>
-        )}
+        {error && <ErrorAlert message={error} />}
 
         {/* RECENT REQUESTS SECTION */}
         <div className="space-y-4">
@@ -130,7 +127,7 @@ export default function DashboardPage() {
               <CardSkeleton />
               <CardSkeleton />
             </div>
-          ) : requests.length === 0 ? (
+          ) : error ? null : requests.length === 0 ? (
             <EmptyState
               icon={FileText}
               title="No Requests Created Yet"

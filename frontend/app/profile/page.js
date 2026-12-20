@@ -10,6 +10,7 @@ import { BuyerLayout } from '@/components/layouts/BuyerLayout';
 import { TextInput } from '@/components/forms/TextInput';
 import { Button } from '@/components/foundation/Button';
 import { CardSkeleton } from '@/components/feedback/SkeletonLoader';
+import { ErrorAlert } from '@/components/feedback/ErrorAlert';
 import { authService } from '@/services/auth.service';
 import { profileService } from '@/services/profile.service';
 
@@ -22,6 +23,7 @@ const profileSchema = z.object({
 
 export default function ProfilePage() {
   const [profile, setProfile] = useState(null);
+  const [loadError, setLoadError] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -58,7 +60,7 @@ export default function ProfilePage() {
           });
         }
       } catch (err) {
-        toast.error(err.message || 'Failed to load profile');
+        setLoadError(err.message || 'Failed to load profile');
       } finally {
         setIsLoading(false);
       }
@@ -88,7 +90,7 @@ export default function ProfilePage() {
         toast.error(res.message || 'Failed to update profile');
       }
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to update profile');
+      toast.error(err.message || 'Failed to update profile');
     } finally {
       setIsSaving(false);
     }
@@ -117,6 +119,8 @@ export default function ProfilePage() {
 
         {isLoading ? (
           <CardSkeleton />
+        ) : loadError ? (
+          <ErrorAlert message={loadError} />
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* PROFILE SIDE CARD */}
@@ -126,19 +130,15 @@ export default function ProfilePage() {
               </div>
 
               <div>
-                <h3 className="font-bold text-lg text-text-primary">
-                  {profile?.name || 'Ahmed Khan'}
-                </h3>
-                <p className="text-xs text-text-muted mt-0.5">
-                  {profile?.email || 'ahmed.khan@mail.com'}
-                </p>
+                <h3 className="font-bold text-lg text-text-primary">{profile?.name || 'Buyer'}</h3>
+                <p className="text-xs text-text-muted mt-0.5">{profile?.email || profile?.phone}</p>
               </div>
 
               <div className="w-full pt-4 border-t border-border space-y-2 text-xs text-left">
                 <div className="flex items-center justify-between">
                   <span className="text-text-muted">Account Status:</span>
                   <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200 capitalize">
-                    {profile?.status || 'Active'}
+                    {profile?.status?.replace('_', ' ')}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
@@ -149,7 +149,7 @@ export default function ProfilePage() {
                           month: 'short',
                           year: 'numeric',
                         })
-                      : 'Jan 2026'}
+                      : '—'}
                   </span>
                 </div>
               </div>

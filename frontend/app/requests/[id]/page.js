@@ -4,20 +4,12 @@ import React, { useState, useEffect, use } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
-import {
-  ArrowLeft,
-  MapPin,
-  Calendar,
-  DollarSign,
-  Tag,
-  Ban,
-  ExternalLink,
-  AlertCircle,
-} from 'lucide-react';
+import { ArrowLeft, MapPin, Calendar, DollarSign, Tag, Ban, ExternalLink } from 'lucide-react';
 import { BuyerLayout } from '@/components/layouts/BuyerLayout';
 import { OfferCard } from '@/components/marketplace/OfferCard';
 import { EmptyState } from '@/components/data-display/EmptyState';
 import { CardSkeleton } from '@/components/feedback/SkeletonLoader';
+import { ErrorAlert } from '@/components/feedback/ErrorAlert';
 import { Button } from '@/components/foundation/Button';
 import { authService } from '@/services/auth.service';
 import { profileService } from '@/services/profile.service';
@@ -56,7 +48,7 @@ export default function RequestDetailsPage({ params }) {
           setRequest(reqRes.data);
         }
 
-        const offersRes = await offerService.getOffersForRequest(requestId).catch(() => null);
+        const offersRes = await offerService.getOffersForRequest(requestId);
         if (offersRes?.data) {
           setOffers(offersRes.data);
         }
@@ -80,7 +72,7 @@ export default function RequestDetailsPage({ params }) {
       toast.success(res.message || 'Request cancelled successfully');
       setRequest((prev) => (prev ? { ...prev, status: 'cancelled' } : null));
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to cancel request');
+      toast.error(err.message || 'Failed to cancel request');
     } finally {
       setIsLoading(false);
       setIsProcessing(false);
@@ -94,7 +86,7 @@ export default function RequestDetailsPage({ params }) {
       toast.success(res.message || 'Offer accepted! Order created.');
       router.push('/dashboard');
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to accept offer');
+      toast.error(err.message || 'Failed to accept offer');
     } finally {
       setIsProcessing(false);
     }
@@ -111,7 +103,7 @@ export default function RequestDetailsPage({ params }) {
         )
       );
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to decline offer');
+      toast.error(err.message || 'Failed to decline offer');
     } finally {
       setIsProcessing(false);
     }
@@ -138,7 +130,7 @@ export default function RequestDetailsPage({ params }) {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <h1 className="text-2xl font-bold text-text-primary">
-                {request?.title || 'Service Request Details'}
+                {request?.title || request?.category || 'Service Request Details'}
               </h1>
               {statusInfo && (
                 <span
@@ -164,17 +156,7 @@ export default function RequestDetailsPage({ params }) {
         </div>
 
         {/* ERROR STATE */}
-        {error && (
-          <div className="p-4 rounded-md bg-red-50 border border-red-200 text-error text-sm flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <AlertCircle className="w-5 h-5 shrink-0" />
-              <span>{error}</span>
-            </div>
-            <Button variant="outline" size="sm" onClick={() => window.location.reload()}>
-              Retry
-            </Button>
-          </div>
-        )}
+        {error && <ErrorAlert message={error} />}
 
         {/* REQUEST SUMMARY CARD */}
         {isLoading ? (
@@ -252,13 +234,14 @@ export default function RequestDetailsPage({ params }) {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-bold text-text-primary flex items-center gap-2">
-              <Tag className="w-5 h-5 text-primary" /> Received Expert Offers ({offers.length})
+              <Tag className="w-5 h-5 text-primary" /> Received Expert Offers{' '}
+              {!error && `(${offers.length})`}
             </h2>
           </div>
 
           {isLoading ? (
             <CardSkeleton />
-          ) : offers.length === 0 ? (
+          ) : error ? null : offers.length === 0 ? (
             <EmptyState
               icon={Tag}
               title="No Offers Received Yet"
